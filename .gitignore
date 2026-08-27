@@ -69,3 +69,6 @@ dkms.conf
 *.bak
 *.sct.bak
 JLinkLog.txt
+
+# Keil 用户本地界面配置，忽略所有uvguix.用户名
+*.uvguix.*
