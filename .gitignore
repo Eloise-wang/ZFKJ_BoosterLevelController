@@ -53,3 +53,17 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# ---------------- KEIL MDK 编译输出 新增 ----------------
+*.axf
+*.htm
+*.lnp
+*.crf
+*.dep
+*.lst
+
+# KEIL常见垃圾
+*.uvgui*
+*.scvd
+*.sct.bak
+*.bak
