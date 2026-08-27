@@ -1,0 +1,60 @@
+The 'FOC_App' project is a Motor program for the AutoChips 'AC7801'
+microcontroller using Keil 'AC7801 Motor Driver Board' Evaluation Board
+
+Example functionality:
+ - Clock Settings:
+   - XTAL    =            8.00 MHz
+   - SYSCLK  =           48.00 MHz
+   - BUSCLK  =           24.00 MHz
+
+The file Description of the project is:
+1, BLDC project:
+(1)main.c
+(2)bldc_keys.c
+(3)bldc_mcu_config.c
+(4)task_scheduler.c
+(5)bldc_ui_uart.c
+(6)data_access_flash.c
+(7)bldc_adc.c
+(8)bldc_app.c
+(9)bldc_bemf.c
+(10)bldc_common.c
+(11)bldc_control_api.c
+(12)bldc_isr.c
+(13)bldc_parameters_init.c
+(14)bldc_pid.c
+(15)bldc_protector.c
+(16)bldc_pwm.c
+(17)bldc_speed.c
+(18)bldc_startup.c
+(19)bldc_parameters_define.h
+
+2, FOC project:
+(1)main.c
+(2)foc_keys.c
+(3)foc_mcu_config.c
+(4)task_scheduler.c
+(5)foc_ui_uart.c
+(6)data_access_flash.c
+(7)adcdrv.c
+(8)encoder.c
+(9)foc_app.c
+(10)foc_isr.c
+(11)globalvar.c
+(12)hfi_api.c
+(13)motor_debug.c
+(14)motorctrl.c
+(15)motorctrl_api.c
+(16)param_identify_api.c
+(17)parameters_config.c
+(18)protector.c
+(19)pulse_inject_api.c
+(20)pwmdrv.c
+(21)speed_angle.c
+(22)startup.c
+(23)vf_congtol.c
+(24)foc_control.lib
+(25)drive_parameters_define.h
+(26)hwboard_parameters_define.h
+(27)motor_parameters_define.h
+(28)protector_parameters_define.h
