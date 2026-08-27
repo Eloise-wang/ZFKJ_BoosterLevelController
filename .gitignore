@@ -63,7 +63,9 @@ dkms.conf
 *.lst
 
 # KEIL常见垃圾
+# KEIL MDK 额外忽略
 *.uvgui*
 *.scvd
-*.sct.bak
 *.bak
+*.sct.bak
+JLinkLog.txt
