@@ -518,6 +518,16 @@
               <FileType>1</FileType>
               <FilePath>..\Motor-Master\User\Bldc\src\CAN_Sample.c</FilePath>
             </File>
+            <File>
+              <FileName>bldc_convert.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\User\Bldc\src\bldc_convert.c</FilePath>
+            </File>
+            <File>
+              <FileName>pt1000_float.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\User\Bldc\src\pt1000_float.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

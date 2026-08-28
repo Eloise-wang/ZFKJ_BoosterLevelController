@@ -46,6 +46,7 @@
 #include "can_drv.h"
 #include "bldc_ui_uart.h"
 #include "app_level.h"
+#include "bldc_convert.h"
 /* ============================================  Define  ============================================ */
 
 /* ===========================================  Typedef  ============================================ */
@@ -312,11 +313,11 @@ void Task4_1000ms(void)
 	
 //		int16_t P1_AdcValue = 0;
 //		P1_AdcValue = filter_adc(g_ADCRegularBuffer[1]);
-	  printf("P_AdcValue = %d\r\n", P_AdcValue);
+	  printf("P_AdcValue = %d | P = %.3f MPa\r\n", P_AdcValue, ADC_RawToPressure(P_AdcValue));
 	
 		int16_t T1_AdcValue = 0;
 		T1_AdcValue = g_ADCRegularBuffer[0];
-	  printf("T_AdcValue = %d\r\n", T1_AdcValue);
+	  printf("T_AdcValue = %d | T = %.1f C\r\n", T1_AdcValue, ADC_VoltageToTemperature(ADC_RawToVoltage((uint16_t)T1_AdcValue)));
 		
 //		printf("speedMax = %d\r\n", g_bldc_speedCmd.speedMax);
 		printf("speedTarget = %d\r\n", g_bldc_speedCmd.speedTarget);
