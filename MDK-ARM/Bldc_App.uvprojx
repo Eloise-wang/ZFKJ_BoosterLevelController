@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\Inc\Common_Cfg;..\Inc\Bldc_Cfg;..\Inc\Level_Cfg;..\Motor-Master\Bldc\Bldc_App\inc;..\Motor-Master\Level\Level_App\inc;..\Motor-Master\User\Bldc\inc</IncludePath>
+              <IncludePath>..\Inc\Common_Cfg;..\Inc\Bldc_Cfg;..\Inc\Level_Cfg;..\Inc\BLE_Cfg;..\Motor-Master\Bldc\Bldc_App\inc;..\Motor-Master\Level\Level_App\inc;..\Motor-Master\BLE\BLE_App\inc;..\Motor-Master\User\Bldc\inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -412,6 +412,11 @@
               <FileName>level_config.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\Inc\Level_Cfg\level_config.h</FilePath>
+            </File>
+            <File>
+              <FileName>ble_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Inc\BLE_Cfg\ble_config.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -577,6 +582,26 @@
               <FileName>app_calibration.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Motor-Master\Level\Level_App\src\app_calibration.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>BLE/BLE_App</GroupName>
+          <Files>
+            <File>
+              <FileName>ble_hal.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\BLE\BLE_App\src\ble_hal.c</FilePath>
+            </File>
+            <File>
+              <FileName>ch9141.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\BLE\BLE_App\src\ch9141.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_ble.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\BLE\BLE_App\src\app_ble.c</FilePath>
             </File>
           </Files>
         </Group>
