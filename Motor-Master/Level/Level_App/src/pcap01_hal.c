@@ -9,7 +9,7 @@
  */
 
 #include "pcap01_hal.h"
-#include "pcap01_parameters_define.h"
+#include "level_config.h"
 #include "spi_master_drv.h"
 #include "gpio_drv.h"
 #include "bldc_mcu_config.h"
@@ -116,7 +116,7 @@ static const uint8_t gs_pcap01Firmware[PCAP01_FIRMWARE_SIZE] = {
  * Static Functions
  ******************************************************************************/
 
-/* SPI0 引脚复用：引脚/ALT 值统一在 pcap01_parameters_define.h 中配置 */
+/* SPI0 引脚复用：引脚/ALT 值统一在 level_config.h 中配置 */
 static void PCAP01_Gpio_Init(void)
 {
     GPIO_DRV_SetMuxModeSel(PCAP01_PIN_SCK_PORT,  PCAP01_PIN_SCK_PIN,  PCAP01_PIN_SCK_MUX);

@@ -280,8 +280,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\Inc\Level_Cfg\pcap01_parameters_define.h</PathWithFileName>
-      <FilenameWithoutPath>pcap01_parameters_define.h</FilenameWithoutPath>
+      <PathWithFileName>..\Inc\Level_Cfg\level_config.h</PathWithFileName>
+      <FilenameWithoutPath>level_config.h</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -606,6 +606,42 @@
       <bDave2>0</bDave2>
       <PathWithFileName>..\Motor-Master\Level\Level_App\src\app_level.c</PathWithFileName>
       <FilenameWithoutPath>app_level.c</FilenameWithoutPath>
+      <RteFlg>0</RteFlg>
+      <bShared>0</bShared>
+    </File>
+    <File>
+      <GroupNumber>6</GroupNumber>
+      <FileNumber>31</FileNumber>
+      <FileType>1</FileType>
+      <tvExp>0</tvExp>
+      <tvExpOptDlg>0</tvExpOptDlg>
+      <bDave2>0</bDave2>
+      <PathWithFileName>..\Motor-Master\Level\Level_App\src\app_flash_storage.c</PathWithFileName>
+      <FilenameWithoutPath>app_flash_storage.c</FilenameWithoutPath>
+      <RteFlg>0</RteFlg>
+      <bShared>0</bShared>
+    </File>
+    <File>
+      <GroupNumber>6</GroupNumber>
+      <FileNumber>32</FileNumber>
+      <FileType>1</FileType>
+      <tvExp>0</tvExp>
+      <tvExpOptDlg>0</tvExpOptDlg>
+      <bDave2>0</bDave2>
+      <PathWithFileName>..\Motor-Master\Level\Level_App\src\app_tank_param.c</PathWithFileName>
+      <FilenameWithoutPath>app_tank_param.c</FilenameWithoutPath>
+      <RteFlg>0</RteFlg>
+      <bShared>0</bShared>
+    </File>
+    <File>
+      <GroupNumber>6</GroupNumber>
+      <FileNumber>33</FileNumber>
+      <FileType>1</FileType>
+      <tvExp>0</tvExp>
+      <tvExpOptDlg>0</tvExpOptDlg>
+      <bDave2>0</bDave2>
+      <PathWithFileName>..\Motor-Master\Level\Level_App\src\app_calibration.c</PathWithFileName>
+      <FilenameWithoutPath>app_calibration.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>

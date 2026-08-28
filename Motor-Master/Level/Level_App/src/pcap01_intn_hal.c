@@ -9,7 +9,7 @@
  */
 
 #include "pcap01_intn_hal.h"
-#include "pcap01_parameters_define.h"
+#include "level_config.h"
 #include "gpio_drv.h"
 #include "bldc_mcu_config.h"   /* GPIO_INPUT */
 

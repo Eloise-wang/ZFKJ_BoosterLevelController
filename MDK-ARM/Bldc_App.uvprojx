@@ -409,9 +409,9 @@
               <FilePath>..\Inc\Bldc_Cfg\bldc_parameters_define.h</FilePath>
             </File>
             <File>
-              <FileName>pcap01_parameters_define.h</FileName>
+              <FileName>level_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Inc\Level_Cfg\pcap01_parameters_define.h</FilePath>
+              <FilePath>..\Inc\Level_Cfg\level_config.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -552,6 +552,21 @@
               <FileName>app_level.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Motor-Master\Level\Level_App\src\app_level.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_flash_storage.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\Level\Level_App\src\app_flash_storage.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_tank_param.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\Level\Level_App\src\app_tank_param.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_calibration.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\Level\Level_App\src\app_calibration.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -2,7 +2,7 @@
  * app_level.h
  *
  *  Project: ZFKJ_BoosterLevelController
- *    Brief: PCAP01 液位采集应用层 —— 编排 HAL + 滤波 + 电容转液位
+ *    Brief: 液位测量应用层 —— 采集电容 + 转液位，编排 flash/气瓶/校准
  *    Note : 1. 适配芯片：AC78406HGLA
  *           2. INTN 中断优先，DRDY 状态位轮询兜底
  */
@@ -38,15 +38,16 @@ typedef struct
  * API
  ******************************************************************************/
 
-/* 初始化 PCAP01 + 匹配默认气瓶型号 + 复位状态机 */
+/* 完整初始化：PCAP01 + Flash 存储 + 气瓶参数 + 校准 */
 void APP_Level_Init(void);
 
 /* 获取当前采集状态 */
 LevelState_t APP_Level_GetState(void);
 
-/* 执行一次完整采集并转换为液位
- * 成功返回 0，*out_volume_L / *out_height_mm 为容积(L)与高度(mm)
- * 失败返回非 0 */
+/* 读一次电容（pF*1000），0 = 成功，非 0 = 失败 */
+uint8_t APP_Level_ReadCapacitance_pF_x1000(uint32_t *out_pF_x1000);
+
+/* 读电容并转液位，0 = 成功，非 0 = 失败 */
 uint8_t APP_Level_ReadOnce(uint16_t *out_volume_L, uint16_t *out_height_mm);
 
 /* 100ms 周期液位采集任务（挂在任务调度器 100ms 槽位） */

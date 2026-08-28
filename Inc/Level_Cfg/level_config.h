@@ -1,13 +1,13 @@
 /*
- * pcap01_parameters_define.h
+ * level_config.h
  *
  *  Project: ZFKJ_BoosterLevelController
- *    Brief: PCAP01 液位计功能模块参数定义（引脚复用 + SPI + 任务 + 气瓶型号）
+ *    Brief: 液位功能统一配置（引脚复用 + SPI + 任务 + 默认参数 + Flash 地址）
  *    Note : 1. 适配芯片：AC78406HGLA
  */
 
-#ifndef __PCAP01_PARAMETERS_DEFINE_H__
-#define __PCAP01_PARAMETERS_DEFINE_H__
+#ifndef __LEVEL_CONFIG_H__
+#define __LEVEL_CONFIG_H__
 
 #include "gpio_drv.h"   /* PORTD/PORTB/PORTE 与 PORT_MUX_ALTx 定义 */
 
@@ -21,8 +21,6 @@
  *   SSN_PG0            PB5   SPI0-CS0        PCAP01_PIN_PCS_*  ALT4
  *   SCK_SCL            PD15  SPI0-SCK        PCAP01_PIN_SCK_*  ALT4
  *   INTN               PTE9                  PCAP01_PIN_INTN_* GPIO
- *
- *   片选 SSN 接 PB5 的 SPI0_CS0（ALT4），SPI 驱动 whichPcs = SPI_PCS0。
  * ======================================================================== */
 
 /* SCK —— PD15 选 SPI0_SCK = ALT4 */
@@ -40,7 +38,7 @@
 #define PCAP01_PIN_SOUT_PIN      4U
 #define PCAP01_PIN_SOUT_MUX      PORT_MUX_ALT3
 
-/* PCS (SSN) —— PB5 选 SPI0_CS0 = ALT4（见上方注意） */
+/* PCS (SSN) —— PB5 选 SPI0_CS0 = ALT4 */
 #define PCAP01_PIN_PCS_PORT      PORTB
 #define PCAP01_PIN_PCS_PIN       5U
 #define PCAP01_PIN_PCS_MUX       PORT_MUX_ALT4
@@ -50,7 +48,7 @@
 #define PCAP01_PIN_INTN_PIN      9U
 
 /* ========================================================================
- * SPI 接口参数（PCAP01 挂在 SPI0）
+ * SPI 接口参数（PCAP01 挂在 SPI0 / CS0）
  * ======================================================================== */
 #define PCAP01_SPI_INSTANCE      0U
 #define PCAP01_SPI_BAUDRATE      1000000U        /* 1 Mbps */
@@ -61,9 +59,15 @@
 #define LEVEL_TASK_PERIOD_MS     100U            /* 100ms 采集一次 */
 
 /* ========================================================================
- * 默认气瓶型号（1000L / 850mm），上电默认匹配
+ * 液位参数默认值（flash 为空/无效时的兜底值，首次上电会写入 flash）
  * ======================================================================== */
-#define LEVEL_DEFAULT_CYL_VOL_L  1000U           /* 气瓶总容积，单位 L */
-#define LEVEL_DEFAULT_SENSOR_MM  850U            /* 传感器长度，单位 mm */
+#define LEVEL_DEFAULT_CYLINDER_VOL_L          1000U   /* 气瓶总容积 (L)   */
+#define LEVEL_DEFAULT_SENSOR_LENGTH_MM        850U    /* 传感器长度 (mm)  */
+#define LEVEL_DEFAULT_PARASITIC_CAP_PF_X1000  8751U   /* 悬空实测 8.751 pF，可改 0 */
 
-#endif /* __PCAP01_PARAMETERS_DEFINE_H__ */
+/* ========================================================================
+ * Flash 参数存储地址（P-Flash 顶部空闲 2KB 页）
+ * ======================================================================== */
+#define LEVEL_FLASH_STORAGE_ADDR       0x000FF000U
+
+#endif /* __LEVEL_CONFIG_H__ */
