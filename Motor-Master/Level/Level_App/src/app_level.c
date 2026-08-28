@@ -23,7 +23,7 @@
  ******************************************************************************/
 
 #define LEVEL_DRDY_BIT          0x00100000UL  /* 状态寄存器 Bit20 */
-#define LEVEL_WAIT_TIMEOUT_MS   200U          /* DRDY 等待超时 */
+#define LEVEL_WAIT_TIMEOUT_MS   20U           /* DRDY 等待超时 */
 #define LEVEL_SAMPLE_NUM        5U            /* 采样次数 */
 #define LEVEL_FAULT_THRESHOLD   5U            /* 连续失败判定为芯片故障 */
 
@@ -182,7 +182,7 @@ uint8_t APP_Level_ReadOnce(uint32_t *out_rawCap_pF_x1000, uint16_t *out_volume_L
     return (err == 2U) ? 1U : 0U;
 }
 
-void APP_Level_Task100ms(void)
+void APP_Level_Task500ms(void)
 {
     uint32_t rawCap = 0U;
     uint16_t volume_L  = 0U;
@@ -199,6 +199,8 @@ void APP_Level_Task100ms(void)
     {
         g_levelData.valid = 0U;
     }
+
+    APP_Calibration_Poll();   /* 检测校准请求（串口/BLE/CAN）并执行 */
 }
 
 void APP_Level_PrintDebug(void)

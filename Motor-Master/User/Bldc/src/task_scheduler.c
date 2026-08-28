@@ -266,14 +266,14 @@ void Task2_10ms(void)
 }
 
 /*!
-* @brief 100 ms time base tasks, all the 100 ms tasks executing here.
+* @brief 500 ms time base tasks, all the 500 ms tasks executing here.
 *
 * @param[in] none
 * @return none
 */
-void Task3_100ms(void)
+void Task3_500ms(void)
 {
-    APP_Level_Task100ms();
+    APP_Level_Task500ms();
 }
 
 /*!
@@ -318,6 +318,7 @@ void Task4_1000ms(void)
 		int16_t T1_AdcValue = 0;
 		T1_AdcValue = g_ADCRegularBuffer[0];
 	  printf("T_AdcValue = %d | T = %.1f C\r\n", T1_AdcValue, ADC_VoltageToTemperature(ADC_RawToVoltage((uint16_t)T1_AdcValue)));
+	  printf("I_AdcValue = %d | I = %.2f A\r\n", (int)g_bldc_adSample.busCurAD, ADC_RawToVoltage((uint16_t)g_bldc_adSample.busCurAD) / 0.0375f);
 		
 //		printf("speedMax = %d\r\n", g_bldc_speedCmd.speedMax);
 		printf("speedTarget = %d\r\n", g_bldc_speedCmd.speedTarget);
@@ -378,7 +379,7 @@ void Task_Scheduler(void)
     /* 10ms time base tasks, reserve */
     SCH_Add_Task(Task2_10ms, 2, 10);
     /* 100ms time base tasks, reserve */
-    SCH_Add_Task(Task3_100ms, 3, 100);
+    SCH_Add_Task(Task3_500ms, 3, 500);
     /* 1s time base tasks, reserve */
     SCH_Add_Task(Task4_1000ms, 4, 1000);
     /* 5s time base tasks, only used in FOC */

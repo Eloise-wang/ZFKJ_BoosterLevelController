@@ -4,7 +4,7 @@
  *  Project: ZFKJ_BoosterLevelController
  *    Brief: 寄生电容校准实现
  *    Note : 1. 适配芯片：AC78406HGLA
- *           2. 触发源（CAN/BLE）留空，APP_Calibration_Trigger 供外部调用
+ *           2. 统一触发：BLE/CAN 调 Request；串口在 Poll 里 getchar 检测 'c'
  */
 
 #include "app_calibration.h"
@@ -12,8 +12,11 @@
 #include "app_level.h"
 #include "algo_cap_to_level.h"
 #include "level_config.h"
+#include <stdio.h>   /* getchar */
 
-#define CALIB_SAMPLE_COUNT  10U   /* 校准时采样次数 */
+#define CALIB_SAMPLE_COUNT  10U
+
+static volatile bool s_calibRequested = false;
 
 void APP_Calibration_Init(void)
 {
@@ -50,4 +53,25 @@ bool APP_Calibration_Trigger(void)
     APP_FlashStorage_Write(LEVEL_PARAM_PARASITIC_CAP, newBaseline);
 
     return true;
+}
+
+void APP_Calibration_Request(void)
+{
+    s_calibRequested = true;
+}
+
+void APP_Calibration_Poll(void)
+{
+    /* 1. 串口调试命令（开发期临时；后续 BLE/CAN 各自直接调 Request） */
+    if (getchar() == 'c')
+    {
+        s_calibRequested = true;
+    }
+
+    /* 2. 检测并执行校准请求（延迟到主循环上下文，避免阻塞通信/中断） */
+    if (s_calibRequested)
+    {
+        s_calibRequested = false;
+        (void)APP_Calibration_Trigger();
+    }
 }
