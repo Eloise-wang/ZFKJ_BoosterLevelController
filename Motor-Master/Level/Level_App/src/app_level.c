@@ -16,6 +16,7 @@
 #include "app_tank_param.h"
 #include "app_calibration.h"
 #include "bldc_mcu_config.h"   /* mdelay */
+#include <stdio.h>            /* printf */
 
 /*******************************************************************************
  * Local Defines
@@ -33,7 +34,7 @@
 static LevelState_t s_state = LEVEL_STATE_NOT_INIT;
 static uint32_t s_errorCount = 0U;
 
-LEVEL_DATA g_levelData = {0U, 0U, 0U};
+LEVEL_DATA g_levelData = {0U, 0U, 0U, 0U};
 
 /*******************************************************************************
  * Static Helpers
@@ -59,6 +60,9 @@ static uint8_t RecordFail(LevelState_t failState)
 
 void APP_Level_Init(void)
 {
+    const LngCylinderProfile_t *pProfile;
+    uint32_t baseline;
+
     PCAP01_Init();
     PCAP01_INTN_HAL_Init();
 
@@ -68,6 +72,14 @@ void APP_Level_Init(void)
 
     s_errorCount = 0U;
     s_state = LEVEL_STATE_IDLE;
+
+    /* 打印初始化信息（对齐 LNG 的 init 打印） */
+    baseline = ALGO_CapToLevel_GetBaseline();
+    pProfile = APP_TankParam_GetProfile();
+    printf("Level Init: baseline=%u.%03upF, tank=%uL/%umm\r\n",
+           baseline / 1000U, baseline % 1000U,
+           (pProfile != 0U) ? pProfile->CylinderVol_L : 0U,
+           (pProfile != 0U) ? pProfile->SensorLength_mm : 0U);
 }
 
 LevelState_t APP_Level_GetState(void)
@@ -140,7 +152,7 @@ uint8_t APP_Level_ReadCapacitance_pF_x1000(uint32_t *out_pF_x1000)
     return 0U;
 }
 
-uint8_t APP_Level_ReadOnce(uint16_t *out_volume_L, uint16_t *out_height_mm)
+uint8_t APP_Level_ReadOnce(uint32_t *out_rawCap_pF_x1000, uint16_t *out_volume_L, uint16_t *out_height_mm)
 {
     uint32_t cap;
     uint8_t  err;
@@ -159,6 +171,11 @@ uint8_t APP_Level_ReadOnce(uint16_t *out_volume_L, uint16_t *out_height_mm)
         return 1U;
     }
 
+    if (out_rawCap_pF_x1000 != 0U)
+    {
+        *out_rawCap_pF_x1000 = cap;
+    }
+
     /* 电容 -> 液位（容积 + 高度） */
     err = ALGO_CapToLevel_Convert(pProfile, cap, out_volume_L, out_height_mm);
     /* err: 0=正常, 1=超限已钳位(仍有效), 2=无效 */
@@ -167,11 +184,13 @@ uint8_t APP_Level_ReadOnce(uint16_t *out_volume_L, uint16_t *out_height_mm)
 
 void APP_Level_Task100ms(void)
 {
+    uint32_t rawCap = 0U;
     uint16_t volume_L  = 0U;
     uint16_t height_mm = 0U;
 
-    if (APP_Level_ReadOnce(&volume_L, &height_mm) == 0U)
+    if (APP_Level_ReadOnce(&rawCap, &volume_L, &height_mm) == 0U)
     {
+        g_levelData.rawCap_pF_x1000 = rawCap;
         g_levelData.volume_L  = volume_L;
         g_levelData.height_mm = height_mm;
         g_levelData.valid     = 1U;
@@ -180,4 +199,27 @@ void APP_Level_Task100ms(void)
     {
         g_levelData.valid = 0U;
     }
+}
+
+void APP_Level_PrintDebug(void)
+{
+    uint32_t raw;
+    uint32_t eff;
+    uint32_t baseline;
+
+    if (g_levelData.valid == 0U)
+    {
+        printf("Level: fail\r\n");
+        return;
+    }
+
+    raw      = g_levelData.rawCap_pF_x1000;
+    baseline = ALGO_CapToLevel_GetBaseline();
+    eff      = (raw > baseline) ? (raw - baseline) : 0U;
+
+    printf("C_raw=%u.%03upF C_eff=%u.%03upF -> V:%uL H:%umm\r\n",
+           raw / 1000U, raw % 1000U,
+           eff / 1000U, eff % 1000U,
+           (unsigned)g_levelData.volume_L,
+           (unsigned)g_levelData.height_mm);
 }

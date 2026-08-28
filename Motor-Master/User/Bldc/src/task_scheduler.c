@@ -333,6 +333,7 @@ void Task4_1000ms(void)
 		uint16_t busvolt = 0;
 		busvolt = g_bldc_adSample.busVoltageTrue/10;
 		printf("busvolt = %dV\r\n", busvolt);
+		APP_Level_PrintDebug();
 //		
 //		uint16_t buspower = 0;
 //		buspower = g_bldc_adSample.busPowerTrue/10;

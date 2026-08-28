@@ -29,9 +29,10 @@ typedef enum
 /* 液位测量结果（供任务调度 / 未来 UART / CAN 读取） */
 typedef struct
 {
-    uint16_t volume_L;     /* 容积，单位 L */
-    uint16_t height_mm;    /* 液位高度，单位 mm */
-    uint8_t  valid;        /* 0: 无效, 1: 有效 */
+    uint32_t rawCap_pF_x1000;  /* 原始电容 (pF*1000) */
+    uint16_t volume_L;         /* 容积，单位 L */
+    uint16_t height_mm;        /* 液位高度，单位 mm */
+    uint8_t  valid;            /* 0: 无效, 1: 有效 */
 } LEVEL_DATA;
 
 /*******************************************************************************
@@ -47,11 +48,14 @@ LevelState_t APP_Level_GetState(void);
 /* 读一次电容（pF*1000），0 = 成功，非 0 = 失败 */
 uint8_t APP_Level_ReadCapacitance_pF_x1000(uint32_t *out_pF_x1000);
 
-/* 读电容并转液位，0 = 成功，非 0 = 失败 */
-uint8_t APP_Level_ReadOnce(uint16_t *out_volume_L, uint16_t *out_height_mm);
+/* 读电容并转液位，0 = 成功，非 0 = 失败（rawCap 输出原始电容 pF*1000） */
+uint8_t APP_Level_ReadOnce(uint32_t *out_rawCap_pF_x1000, uint16_t *out_volume_L, uint16_t *out_height_mm);
 
 /* 100ms 周期液位采集任务（挂在任务调度器 100ms 槽位） */
 void APP_Level_Task100ms(void);
+
+/* 打印液位调试信息（C_raw/C_eff/V/H），供任务调度器周期调用 */
+void APP_Level_PrintDebug(void);
 
 /* 最近一次液位测量结果，供 UART / CAN 读取 */
 extern LEVEL_DATA g_levelData;
