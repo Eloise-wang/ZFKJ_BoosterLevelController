@@ -3,7 +3,7 @@ void BLDC_Status(unsigned char* buff)
     unsigned int rData;
 
     /* packing signal BLDC_Worktime*/
-    rData = (unsigned int)((BLDC_Worktime - (0)) * 0.03f);
+    rData = (unsigned int)((BLDC_Worktime - (0)) * 0.03125f);
     buff[4u]  = ((unsigned char)(rData << 7u)) & 0x80u;
     buff[5u]  = ((unsigned char)(rData >> 1u));
     buff[6u]  = ((unsigned char)(rData >> 9u));

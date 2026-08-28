@@ -43,7 +43,6 @@
 #include "bldc_keys.h"
 #include "bldc_app.h"
 #include "bldc_ui_uart.h"
-#include "CAN_Sample.h"
 
 /* ============================================  Define  ============================================ */
 #define FILTER_WINDOW_SIZE 100

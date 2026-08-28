@@ -42,10 +42,11 @@
 #include "task_scheduler.h"
 #include "bldc_app.h"
 #include "bldc_keys.h"
-#include "CAN_Sample.h"
+#include "can_app.h"
 #include "can_drv.h"
 #include "bldc_ui_uart.h"
 #include "app_level.h"
+#include "app_tank_param.h"
 #include "bldc_convert.h"
 /* ============================================  Define  ============================================ */
 
@@ -344,16 +345,40 @@ void Task4_1000ms(void)
 }
 
 /*!
-* @brief 2000 ms time base tasks, all the 2000 ms tasks executing here.
+* @brief 1000 ms time base tasks, all the 1000 ms tasks executing here.
 *
 * @param[in] none
 * @return none
 */
-void Task5_5000ms(void)
+void Task5_1000ms(void)
 {
 		uint8_t instance = 0U;
 		can_transmit_buff_t type = CAN_TRANSMIT_SECONDARY;
-		CAN_SendTest(instance, type); 
+		const LngCylinderProfile_t *pProfile = APP_TankParam_GetProfile();
+		float temp_c, press_mpa, curr_a;
+		static uint32_t s_workTime = 0U;
+
+		/* 计算物理量 */
+		temp_c    = ADC_VoltageToTemperature(ADC_RawToVoltage((uint16_t)T_AdcValue));
+		press_mpa = ADC_RawToPressure(P_AdcValue);
+		curr_a    = ADC_RawToVoltage((uint16_t)g_bldc_adSample.busCurAD) / 0.0375f;
+
+		/* 填充 BLDC_Status 原始值 */
+		tx_data.temperature = (uint16_t)((temp_c + 200.0f) * 10.0f);
+		tx_data.pressure    = (uint16_t)(press_mpa * 100.0f);
+		tx_data.current     = (uint16_t)(curr_a * 10.0f);
+		tx_data.voltage     = (uint16_t)g_bldc_adSample.busVoltageTrue;
+		s_workTime += 1U;
+		tx_data.working_time = s_workTime;
+		tx_data.pump_status  = (Get_McStatus() == RUN) ? 1U : 0U;
+
+		/* 发送 3 条报文 */
+		CAN_SendBLDCStatus(instance, type);
+		if (pProfile != 0U)
+		{
+			CAN_SendGCU1Message(instance, type, g_levelData.volume_L, pProfile->EffectiveVol_L);
+		}
+		CAN_SendTotalliquidlevel(instance, type);
 }
 
 /*!
@@ -382,8 +407,8 @@ void Task_Scheduler(void)
     SCH_Add_Task(Task3_500ms, 3, 500);
     /* 1s time base tasks, reserve */
     SCH_Add_Task(Task4_1000ms, 4, 1000);
-    /* 5s time base tasks, only used in FOC */
-    SCH_Add_Task(Task5_5000ms, 5, 5000);
+    /* 1s time base tasks, CAN 报文发送 */
+    SCH_Add_Task(Task5_1000ms, 5, 1000);
 		
     while (1)
     {

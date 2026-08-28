@@ -48,38 +48,38 @@ VAL_TABLE_ Sensor_access_status 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器
 
 
 BO_ 2566893439 BLDC_Status: 8 GCU1
- SG_ BLDC_Worktime : 39|24@1+ (32,0) [0|536870880] "s" Vector__XXX
- SG_ BLDC_Voltage : 30|9@1+ (0.1,0) [0|51.1] "V" Vector__XXX
- SG_ BLDC_Temperature : 0|12@1+ (0.1,-200) [-200|209.5] "℃" Vector__XXX
- SG_ BLDC_PumpStatus : 63|1@1+ (1,0) [0|1] "" Vector__XXX
- SG_ BLDC_Pressure : 12|9@1+ (0.01,0) [0|5.11] "MPa" Vector__XXX
- SG_ BLDC_Current : 21|9@1+ (0.1,0) [0|51.1] "A" Vector__XXX
+ SG_ BLDC_Worktime : 39|24@1+ (32,0) [0|536870880] "s"  TSMaster
+ SG_ BLDC_Voltage : 30|9@1+ (0.1,0) [0|51.1] "V"  TSMaster
+ SG_ BLDC_Temperature : 0|12@1+ (0.1,-200) [-200|209.5] "℃"  TSMaster
+ SG_ BLDC_PumpStatus : 63|1@1+ (1,0) [0|1] ""  TSMaster
+ SG_ BLDC_Pressure : 12|9@1+ (0.01,0) [0|5.11] "MPa"  TSMaster
+ SG_ BLDC_Current : 21|9@1+ (0.1,0) [0|51.1] "A"  TSMaster
 
 BO_ 2566847686 Totalliquidlevel_Percentage: 8 GCU1
- SG_ current_total_volume : 32|12@1+ (1,0) [0|4095] "kg" Vector__XXX
- SG_ current_signal_volume : 20|12@1+ (1,0) [0|4095] "kg" Vector__XXX
- SG_ gas_cylinder_number : 16|4@1+ (1,0) [0|15] "" Vector__XXX
- SG_ number_of_gas_cylinder : 4|4@1+ (1,0) [0|15] "" Vector__XXX
- SG_ TotalLiquid_Reserved : 44|20@1+ (1,0) [0|1048575] "" Vector__XXX
- SG_ TotalLiquidLevelNormalizedvalue : 8|8@1+ (0.4,0) [0|250] "" Vector__XXX
- SG_ Totaliquidlevel_Reserved : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ current_total_volume : 32|12@1+ (1,0) [0|4095] "kg"  TSMaster
+ SG_ current_signal_volume : 20|12@1+ (1,0) [0|4095] "kg"  TSMaster
+ SG_ gas_cylinder_number : 16|4@1+ (1,0) [0|15] ""  TSMaster
+ SG_ number_of_gas_cylinder : 4|4@1+ (1,0) [0|15] ""  TSMaster
+ SG_ TotalLiquid_Reserved : 44|20@1+ (1,0) [0|1048575] ""  TSMaster
+ SG_ TotalLiquidLevelNormalizedvalue : 8|8@1+ (0.4,0) [0|250] ""  TSMaster
+ SG_ Totaliquidlevel_Reserved : 0|4@1+ (1,0) [0|15] ""  TSMaster
 
 BO_ 2566908870 GCU1_Message: 8 GCU1
- SG_ Reserve1 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ GasCylinderPresMeasSt_523690 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ BufTankPresMeasSt_523689 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ ResidualFluidVolume_523697 : 52|12@1+ (1,0) [0|4095] "L" Vector__XXX
- SG_ GasCylinderEffectVolume_523696 : 40|12@1+ (1,0) [0|4095] "L" Vector__XXX
- SG_ GasCylinderPresNorValue_523695 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
- SG_ Reserve3 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ LiquidLevelSelfTSt_523700 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ GasCylinderPresSelfTSt_523699 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ BufTankPresSelfTeSt_523698 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ Reserve2 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ LiquidLevelMeasSt_523691 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ LiquidLevelSenAcSt_523687 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ GasCylinderPresSenAcSt_523686 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ BufTankPresSenAcSt_523685 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve1 : 6|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ GasCylinderPresMeasSt_523690 : 10|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ BufTankPresMeasSt_523689 : 8|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ ResidualFluidVolume_523697 : 52|12@1+ (1,0) [0|4095] "L"  TSMaster
+ SG_ GasCylinderEffectVolume_523696 : 40|12@1+ (1,0) [0|4095] "L"  TSMaster
+ SG_ GasCylinderPresNorValue_523695 : 32|8@1+ (1,0) [0|255] ""  TSMaster
+ SG_ Reserve3 : 22|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ LiquidLevelSelfTSt_523700 : 20|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ GasCylinderPresSelfTSt_523699 : 18|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ BufTankPresSelfTeSt_523698 : 16|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ Reserve2 : 14|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ LiquidLevelMeasSt_523691 : 12|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ LiquidLevelSenAcSt_523687 : 4|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ GasCylinderPresSenAcSt_523686 : 2|2@1+ (1,0) [0|3] ""  TSMaster
+ SG_ BufTankPresSenAcSt_523685 : 0|2@1+ (1,0) [0|3] ""  TSMaster
 
 
 

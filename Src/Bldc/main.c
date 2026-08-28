@@ -45,7 +45,7 @@
 #include "bldc_ui_uart.h"
 #include "task_scheduler.h"
 #include "system_ac7840x.h"
-#include "CAN_Sample.h"
+#include "can_hal.h"
 #include "app_level.h"
 #include "clock_config.h"
 /* ============================================  Define  ============================================ */

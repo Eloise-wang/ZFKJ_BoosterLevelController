@@ -519,9 +519,14 @@
               <FilePath>..\Motor-Master\User\Bldc\src\clock_config.c</FilePath>
             </File>
             <File>
-              <FileName>CAN_Sample.c</FileName>
+              <FileName>can_hal.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Motor-Master\User\Bldc\src\CAN_Sample.c</FilePath>
+              <FilePath>..\Motor-Master\User\Bldc\src\can_hal.c</FilePath>
+            </File>
+            <File>
+              <FileName>can_app.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\User\Bldc\src\can_app.c</FilePath>
             </File>
             <File>
               <FileName>bldc_convert.c</FileName>
