@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\Inc\Common_Cfg;..\Inc\Bldc_Cfg;..\Motor-Master\Bldc\Bldc_App\inc;..\Motor-Master\User\Bldc\inc</IncludePath>
+              <IncludePath>..\Inc\Common_Cfg;..\Inc\Bldc_Cfg;..\Inc\Level_Cfg;..\Motor-Master\Bldc\Bldc_App\inc;..\Motor-Master\Level\Level_App\inc;..\Motor-Master\User\Bldc\inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -407,6 +407,11 @@
               <FileName>bldc_parameters_define.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\Inc\Bldc_Cfg\bldc_parameters_define.h</FilePath>
+            </File>
+            <File>
+              <FileName>pcap01_parameters_define.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Inc\Level_Cfg\pcap01_parameters_define.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -512,6 +517,41 @@
               <FileName>CAN_Sample.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Motor-Master\User\Bldc\src\CAN_Sample.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Level/Level_App</GroupName>
+          <Files>
+            <File>
+              <FileName>pcap01_hal.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\Level\Level_App\src\pcap01_hal.c</FilePath>
+            </File>
+            <File>
+              <FileName>pcap01_intn_hal.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\Level\Level_App\src\pcap01_intn_hal.c</FilePath>
+            </File>
+            <File>
+              <FileName>algo_filter.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\Level\Level_App\src\algo_filter.c</FilePath>
+            </File>
+            <File>
+              <FileName>algo_level_table.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\Level\Level_App\src\algo_level_table.c</FilePath>
+            </File>
+            <File>
+              <FileName>algo_cap_to_level.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\Level\Level_App\src\algo_cap_to_level.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_level.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Motor-Master\Level\Level_App\src\app_level.c</FilePath>
             </File>
           </Files>
         </Group>

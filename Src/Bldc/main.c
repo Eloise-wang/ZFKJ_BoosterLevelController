@@ -46,6 +46,7 @@
 #include "task_scheduler.h"
 #include "system_ac7840x.h"
 #include "CAN_Sample.h"
+#include "app_level.h"
 #include "clock_config.h"
 /* ============================================  Define  ============================================ */
 
@@ -79,6 +80,7 @@ int main(void)
 #endif
 	
 		CAN_Init();
+		APP_Level_Init();
     /* Task scheduling based on millisecond time base */
 	
     Task_Scheduler();

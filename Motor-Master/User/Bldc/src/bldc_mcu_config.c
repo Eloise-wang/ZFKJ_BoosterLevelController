@@ -77,42 +77,42 @@ static uint32_t  s_facms = 0U;
 
 /* ====================================  Functions declaration  ===================================== */
 uint32_t g_timerOutFlag = 0; 
-/*!* @brief TIMER2ÖÐ¶Ï»Øµ÷º¯Êý
+/*!* @brief TIMER2ï¿½Ð¶Ï»Øµï¿½ï¿½ï¿½ï¿½ï¿½
 *
 * @param[in] none
 * @return none
 */
 void TIMER2_Callback(void *device, uint32_t wpara, uint32_t lpara)
 {
-    g_timerOutFlag++;                                                     /*TIMER¶¨Ê±±êÖ¾Î»*/
+    g_timerOutFlag++;                                                     /*TIMERï¿½ï¿½Ê±ï¿½ï¿½Ö¾Î»*/
 }
 
 /*!
-* @brief TIMER³õÊ¼»¯º¯Êý
+* @brief TIMERï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 *
 * @param[in] none
 * @return none
-*×¢Òâ£ºtimerÊ±ÖÓÔ´ÔÚclock_config.cÎÄ¼þµÄperipheralClockConfig0½á¹¹ÌåÖÐµÚ¶þ¸öÔªËØÅäÖÃ
+*×¢ï¿½â£ºtimerÊ±ï¿½ï¿½Ô´ï¿½ï¿½clock_config.cï¿½Ä¼ï¿½ï¿½ï¿½peripheralClockConfig0ï¿½á¹¹ï¿½ï¿½ï¿½ÐµÚ¶ï¿½ï¿½ï¿½Ôªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 */
 void TIMER_Init(void)
 {
     timer_user_channel_config_t timerConfig;
     memset(&timerConfig, 0U, sizeof(timerConfig));
 
-    /*TIMER²ÎÊýÅäÖÃ*/
-    timerConfig.timerMode = TIMER_PERIODIC_COUNTER;                         /* 32bit¼ÆÊý */
-    timerConfig.periodUnits = TIMER_PERIOD_UNITS_MICROSECONDS;              /* ÒÔusÎªµ¥Î»¼ÆÊý */
-    timerConfig.period = 1000000U;                                          /* 1sÎªÖÜÆÚ */
-    timerConfig.triggerSource = TIMER_TRIGGER_SOURCE_INTERNAL;              /* Ñ¡ÔñÄÚ²¿´¥·¢ */
-    timerConfig.triggerSelect = 0x00U;                                      /* Ñ¡ÔñÍ¨µÀ0×÷Îª´¥·¢Ô´£¬´¥·¢ÊÇ·ñ×àÐ§ÓÉTSOT¾ö¶¨£¬1£º´¥·¢Ô´ÉÏÉýÑØÀ´Ê±¿ªÊ¼¼ÆÊý£»0£ºÊ¹ÄÜºó¾Í¿ªÊ¼¼ÆÊý£¬´¥·¢Ô´ÎÞÐ§ */
-    timerConfig.enableReloadOnTrigger = false;                              /* ´¥·¢Ô´À´Ê±²»ÖØÐÂ¼ÓÔØ¼ÆÊýÖµ */
-    timerConfig.enableStopOnInterrupt = false;                              /* ·¢ÉúÒ»´ÎÖÐ¶Ïºó²»Í£Ö¹TimerµÄ¼ÆÊý */
-    timerConfig.enableStartOnTrigger = false;                               /* ÅäÖÃENRx=1¼´»áÊ¹Timer¿ªÊ¼¼ÆÊý,¸ÃÎ»¾ö¶¨´¥·¢Ô´ÊÇ·ñ×àÐ§ */
-    timerConfig.chainChannel = false;                                       /* ½ûÄÜÁ´½Ó */
-    timerConfig.isInterruptEnabled = true;                                  /* Ê¹ÄÜÖÐ¶Ï */
-    timerConfig.callback = TIMER2_Callback;                                 /* »Øµ÷º¯ÊýÅäÖÃ */
+    /*TIMERï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½*/
+    timerConfig.timerMode = TIMER_PERIODIC_COUNTER;                         /* 32bitï¿½ï¿½ï¿½ï¿½ */
+    timerConfig.periodUnits = TIMER_PERIOD_UNITS_MICROSECONDS;              /* ï¿½ï¿½usÎªï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ */
+    timerConfig.period = 1000000U;                                          /* 1sÎªï¿½ï¿½ï¿½ï¿½ */
+    timerConfig.triggerSource = TIMER_TRIGGER_SOURCE_INTERNAL;              /* Ñ¡ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½ */
+    timerConfig.triggerSelect = 0x00U;                                      /* Ñ¡ï¿½ï¿½Í¨ï¿½ï¿½0ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½Ð§ï¿½ï¿½TSOTï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½0ï¿½ï¿½Ê¹ï¿½Üºï¿½Í¿ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½Ð§ */
+    timerConfig.enableReloadOnTrigger = false;                              /* ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Â¼ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½Öµ */
+    timerConfig.enableStopOnInterrupt = false;                              /* ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½Ð¶Ïºï¿½Í£Ö¹Timerï¿½Ä¼ï¿½ï¿½ï¿½ */
+    timerConfig.enableStartOnTrigger = false;                               /* ï¿½ï¿½ï¿½ï¿½ENRx=1ï¿½ï¿½ï¿½ï¿½Ê¹Timerï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½Ç·ï¿½ï¿½ï¿½Ð§ */
+    timerConfig.chainChannel = false;                                       /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+    timerConfig.isInterruptEnabled = true;                                  /* Ê¹ï¿½ï¿½ï¿½Ð¶ï¿½ */
+    timerConfig.callback = TIMER2_Callback;                                 /* ï¿½Øµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
 
-    /*TIMERµ÷ÓÃµ×²ã½Ó¿Ú*/
+    /*TIMERï¿½ï¿½ï¿½Ãµ×²ï¿½Ó¿ï¿½*/
     TIMER_DRV_Init(0, true);
     TIMER_DRV_InitChannel(0, TIMER_CHANNEL_2, &timerConfig);
     TIMER_DRV_StartChannels(0, 1 << TIMER_CHANNEL_2);
@@ -285,10 +285,6 @@ int16_t MC_ADC_Calbiration(uint8_t sequencechannel)
 */
 void BLDC_Gpio_Initialize(void)
 {
-    /* Debug GPIO channel configuration */
-    GPIO_DRV_SetMuxModeSel(PORTD, (gpio_channel_type_t)16U, PORT_MUX_AS_GPIO);
-    GPIO_DRV_SetPinDirection(GPIOD, (gpio_channel_type_t)16U, (gpio_level_type_t)GPIO_OUTPUT_DIRECTION);
-
     /* Setting the LED to display operation states */
     GPIO_DRV_SetMuxModeSel(PORTC, 5U, PORT_MUX_AS_GPIO);
     GPIO_DRV_SetPinDirection(GPIOC, 5U, GPIO_OUTPUT);

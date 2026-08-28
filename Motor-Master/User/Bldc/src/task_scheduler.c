@@ -45,6 +45,7 @@
 #include "CAN_Sample.h"
 #include "can_drv.h"
 #include "bldc_ui_uart.h"
+#include "app_level.h"
 /* ============================================  Define  ============================================ */
 
 /* ===========================================  Typedef  ============================================ */
@@ -271,7 +272,7 @@ void Task2_10ms(void)
 */
 void Task3_100ms(void)
 {
-
+    APP_Level_Task100ms();
 }
 
 /*!
