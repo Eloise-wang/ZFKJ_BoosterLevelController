@@ -1,0 +1,1716 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: ECU GCU4 GCU3 GCU2 GCU1
+VAL_TABLE_ BlinkFalutLight_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_TABLE_ BlinkStopLight_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_TABLE_ BlinkWarnLight_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_TABLE_ BlinkLight_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_TABLE_ FaultLight_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_TABLE_ StopLight_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_TABLE_ WarnLight_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_TABLE_ ProtectLightSt_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_TABLE_ Self_test_state 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_TABLE_ Measured_value_state 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_TABLE_ Sensor_access_status 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+
+
+BO_ 3221225472 VECTOR__INDEPENDENT_SIG_MSG: 0 Vector__XXX
+ SG_ PGNOfPacketMessage_2569 : 0|24@1+ (1,0) [0|16777215] "" Vector__XXX
+ SG_ Reserve5_FF : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NumberOfPacketsSplit02_2568 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageTotalLength14_E_2567 : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ BroadcastAnnouncement_20 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2566878406 GCT5: 8 GCU1
+ SG_ gassous_reserved_1 : 5|59@1+ (1,0) [0|5.76460752303423E+017] "" Vector__XXX
+ SG_ gasous_fuel_waring : 3|2@1- (1,0) [0|3] "" Vector__XXX
+ SG_ gaseous_reserved : 0|3@1+ (1,0) [0|7] "" Vector__XXX
+
+BO_ 2566847686 Totalliquidlevel_Percentage: 8 GCU1
+ SG_ current_total_volume : 32|12@1+ (1,0) [0|4095] "kg" Vector__XXX
+ SG_ current_signal_volume : 20|12@1+ (1,0) [0|4095] "kg" Vector__XXX
+ SG_ gas_cylinder_number : 16|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ number_of_gas_cylinder : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ TotalLiquid_Reserved : 44|20@1+ (1,0) [0|1048575] "" Vector__XXX
+ SG_ TotalLiquidLevelNormalizedvalue : 8|8@1+ (0.4,0) [0|250] "" Vector__XXX
+ SG_ Totaliquidlevel_Reserved : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 2566834889 DM1_DTC1_4: 6 GCU4
+ SG_ SPNExchange_1706 : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 : 40|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ DiagnosticProjectSPNH3_1214 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 : 32|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ DiagnosticProtectSPNM8 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ DiagnosticProtectSPNL8_1214 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2566834888 DM1_DTC1_3: 6 GCU3
+ SG_ SPNExchange_1706 : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 : 40|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ DiagnosticProjectSPNH3_1214 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 : 32|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ DiagnosticProtectSPNM8 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ DiagnosticProtectSPNL8_1214 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2566834887 DM1_DTC1_2: 6 GCU2
+ SG_ SPNExchange_1706 : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 : 40|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ DiagnosticProjectSPNH3_1214 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 : 32|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ DiagnosticProtectSPNM8 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ DiagnosticProtectSPNL8_1214 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2632712137 DM1_DTC2_4DT: 7 GCU4
+ SG_ SPNExchange_1706 m2 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 32|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNH3_1214 m2 : 29|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m2 : 24|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNM8 m2 : 16|8@1- (1,0) [0|0] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNL8_1214 m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNH3_1214 m1 : 45|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNM8 m1 : 32|8@1- (1,0) [0|0] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNL8_1214 m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PacketNumber1 M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m1 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m1 : 48|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m1 : 40|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 m1 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 m1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 m1 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 m1 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 m1 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 m1 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 m1 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 m1 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2632712136 DM1_DTC2_3DT: 7 GCU3
+ SG_ SPNExchange_1706 m2 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 32|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNH3_1214 m2 : 29|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m2 : 24|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNM8 m2 : 16|8@1- (1,0) [0|0] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNL8_1214 m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNH3_1214 m1 : 45|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNM8 m1 : 32|8@1- (1,0) [0|0] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNL8_1214 m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PacketNumber1 M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m1 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m1 : 48|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m1 : 40|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 m1 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 m1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 m1 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 m1 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 m1 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 m1 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 m1 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 m1 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2632712135 DM1_DTC2_2DT: 7 GCU2
+ SG_ SPNExchange_1706 m2 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 32|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNH3_1214 m2 : 29|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m2 : 24|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNM8 m2 : 16|8@1- (1,0) [0|0] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNL8_1214 m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNH3_1214 m1 : 45|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNM8 m1 : 32|8@1- (1,0) [0|0] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNL8_1214 m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PacketNumber1 M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m1 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m1 : 48|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m1 : 40|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 m1 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 m1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 m1 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 m1 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 m1 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 m1 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 m1 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 m1 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2632777673 DM1_DTC2_CM4: 8 GCU4
+ SG_ PGNOfPacketMessage_2569 : 40|24@1+ (1,0) [0|16777215] "" Vector__XXX
+ SG_ Reserve5_FF : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NumberOfPacketsSplit02_2568 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageTotalLength10_A_2567 : 8|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ BroadcastAnnouncement_20 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632777672 DM1_DTC2_CM3: 8 GCU3
+ SG_ PGNOfPacketMessage_2569 : 40|24@1+ (1,0) [0|16777215] "" Vector__XXX
+ SG_ Reserve5_FF : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NumberOfPacketsSplit02_2568 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageTotalLength10_A_2567 : 8|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ BroadcastAnnouncement_20 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632777671 DM1_DTC2_CM2: 8 GCU2
+ SG_ PGNOfPacketMessage_2569 : 40|24@1+ (1,0) [0|16777215] "" Vector__XXX
+ SG_ Reserve5_FF : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NumberOfPacketsSplit02_2568 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageTotalLength10_A_2567 : 8|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ BroadcastAnnouncement_20 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632763818 DM2_TPCM_CTS4: 8 ECU
+ SG_ Reserved56 : 24|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ PGNOfPacketMessageH8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageM8 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageL8 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ExpectPacketNumber : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ReceivedPacketNumber : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageClass_11 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632763562 DM2_TPCM_CTS3: 8 ECU
+ SG_ Reserved56 : 24|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ PGNOfPacketMessageH8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageM8 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageL8 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ExpectPacketNumber : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ReceivedPacketNumber : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageClass_11 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632763306 DM2_TPCM_CTS2: 8 ECU
+ SG_ Reserved56 : 24|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ PGNOfPacketMessageH8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageM8 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageL8 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ExpectPacketNumber : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ReceivedPacketNumber : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageClass_11 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632755913 DM2_RTS4: 8 GCU4
+ SG_ Reserve5_FF : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageH8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageM8 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageL8 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NumberOfPacketsSplit04_2568 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageTotalLength26_1A_2567 : 8|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ RequestMsg_10 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632755912 DM2_RTS3: 8 GCU3
+ SG_ Reserve5_FF : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageH8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageM8 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageL8 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NumberOfPacketsSplit04_2568 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageTotalLength26_1A_2567 : 8|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ RequestMsg_10 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632755911 DM2_RTS2: 8 GCU2
+ SG_ Reserve5_FF : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageH8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageM8 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageL8 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NumberOfPacketsSplit04_2568 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageTotalLength26_1A_2567 : 8|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ RequestMsg_10 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632690377 DM2_GCU4_DT: 8 GCU4
+ SG_ SPNExchange m4 : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount m4 : 40|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FMI_Upoverflow m4 : 32|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ LiquidLevelDiagProjH3 m4 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LiquidLevelDiagProjM8 m4 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ LiquidLevelDiagProjL8 m4 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange m4 : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount m4 : 8|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNH3 m3 : 61|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNM8 m3 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNL8 m3 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m3 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m3 : 32|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FMI_Upoverflow m3 : 24|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ FMI_Underoverflow m3 : 56|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m3 : 29|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m3 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8 m3 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m2 : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 56|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m2 : 53|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Underoverflow m2 : 48|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ GasCylinderPresDiagProjectM8 m2 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ GasCylinderPresDiagProjectL8 m2 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m2 : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 24|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m2 : 21|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Upoverflow m2 : 16|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8_1214 m1 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m1 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m1 : 48|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH8_1214 m1 : 45|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Underoverflow m1 : 40|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m1 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8_1214 m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 m1 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 m1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 m1 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 m1 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 m1 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 m1 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 m1 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 m1 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PacketNumber1 M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632690376 DM2_GCU3_DT: 8 GCU3
+ SG_ SPNExchange m4 : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount m4 : 40|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FMI_Upoverflow m4 : 32|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ LiquidLevelDiagProjH3 m4 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LiquidLevelDiagProjM8 m4 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ LiquidLevelDiagProjL8 m4 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange m4 : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount m4 : 8|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNH3 m3 : 61|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNM8 m3 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNL8 m3 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m3 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m3 : 32|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FMI_Upoverflow m3 : 24|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ FMI_Underoverflow m3 : 56|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m3 : 29|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m3 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8 m3 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m2 : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 56|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m2 : 53|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Underoverflow m2 : 48|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ GasCylinderPresDiagProjectM8 m2 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ GasCylinderPresDiagProjectL8 m2 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m2 : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 24|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m2 : 21|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Upoverflow m2 : 16|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8_1214 m1 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m1 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m1 : 48|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH8_1214 m1 : 45|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Underoverflow m1 : 40|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m1 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8_1214 m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 m1 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 m1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 m1 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 m1 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 m1 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 m1 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 m1 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 m1 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PacketNumber1 M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632690375 DM2_GCU2_DT: 8 GCU2
+ SG_ SPNExchange m4 : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount m4 : 40|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FMI_Upoverflow m4 : 32|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ LiquidLevelDiagProjH3 m4 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LiquidLevelDiagProjM8 m4 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ LiquidLevelDiagProjL8 m4 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange m4 : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount m4 : 8|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNH3 m3 : 61|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNM8 m3 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNL8 m3 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m3 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m3 : 32|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FMI_Upoverflow m3 : 24|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ FMI_Underoverflow m3 : 56|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m3 : 29|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m3 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8 m3 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m2 : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 56|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m2 : 53|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Underoverflow m2 : 48|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ GasCylinderPresDiagProjectM8 m2 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ GasCylinderPresDiagProjectL8 m2 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m2 : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 24|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m2 : 21|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Upoverflow m2 : 16|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8_1214 m1 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m1 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m1 : 48|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH8_1214 m1 : 45|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Underoverflow m1 : 40|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m1 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8_1214 m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 m1 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 m1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 m1 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 m1 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 m1 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 m1 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 m1 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 m1 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PacketNumber1 M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632690374 DM2_GCU1_DT: 8 GCU1
+ SG_ SPNExchange m4 : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount m4 : 40|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FMI_Upoverflow m4 : 32|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ LiquidLevelDiagProjH3 m4 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LiquidLevelDiagProjM8 m4 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ LiquidLevelDiagProjL8 m4 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange m4 : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount m4 : 8|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNH3 m3 : 61|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNM8 m3 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNL8 m3 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m3 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m3 : 32|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FMI_Upoverflow m3 : 24|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ FMI_Underoverflow m3 : 56|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m3 : 29|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m3 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8 m3 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m2 : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 56|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m2 : 53|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Underoverflow m2 : 48|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ GasCylinderPresDiagProjectM8 m2 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ GasCylinderPresDiagProjectL8 m2 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m2 : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 24|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH3 m2 : 21|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Upoverflow m2 : 16|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8_1214 m1 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m1 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m1 : 48|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH8_1214 m1 : 45|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FMI_Underoverflow m1 : 40|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m1 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8_1214 m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 m1 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 m1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 m1 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 m1 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 m1 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 m1 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 m1 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 m1 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PacketNumber1 M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632763050 DM2_TPCM_CTS1: 8 ECU
+ SG_ Reserved56 : 24|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ PGNOfPacketMessageH8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageM8 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageL8 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ExpectPacketNumber : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ReceivedPacketNumber : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageClass_11 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2632755910 DM2_RTS1: 8 GCU1
+ SG_ Reserve5_FF : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageH8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageM8 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PGNOfPacketMessageL8 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NumberOfPacketsSplit04_2568 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageTotalLength26_1A_2567 : 8|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ RequestMsg_10 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2177810418 Error_DM1_DTC3_DT: 8 Vector__XXX
+ SG_ SPNExchange_1706 m2 : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 56|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNH3_1214 m2 : 53|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m2 : 48|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNM8_1214 m2 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ LiquidLevelDiagProjSPNL8_1214 m2 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m2 : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 24|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ GasCylnidPresDiagProjSPNH3_1214 m2 : 21|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m2 : 16|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ GasCylnidPresDiagProjSPNM8_1214 m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ GasCylnidPresDiagProjSPNL8_1214 m1 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PacketNumber1 M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m1 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m1 : 48|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNH8_1214 m1 : 45|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m1 : 40|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNM8 m1 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresDiagProjSPNL8_1214 m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 m1 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 m1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 m1 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 m1 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 m1 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 m1 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 m1 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 m1 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2632712134 DM1_DTC2_1DT: 7 GCU1
+ SG_ SPNExchange_1706 m2 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m2 : 32|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNH3_1214 m2 : 29|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m2 : 24|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNM8 m2 : 16|8@1- (1,0) [0|0] "" Vector__XXX
+ SG_ SndErrorDiagnosticProjSPNL8_1214 m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNH3_1214 m1 : 45|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNM8 m1 : 32|8@1- (1,0) [0|0] "" Vector__XXX
+ SG_ FstErrorDiagnosticProjSPNL8_1214 m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PacketNumber1 M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SPNExchange_1706 m1 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 m1 : 48|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 m1 : 40|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 m1 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 m1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 m1 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 m1 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 m1 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 m1 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 m1 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 m1 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2632777670 DM1_DTC2_CM1: 8 GCU1
+ SG_ PGNOfPacketMessage_2569 : 40|24@1+ (1,0) [0|16777215] "" Vector__XXX
+ SG_ Reserve5_FF : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NumberOfPacketsSplit02_2568 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MessageTotalLength10_A_2567 : 8|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ BroadcastAnnouncement_20 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2566834886 DM1_DTC1_1: 6 GCU1
+ SG_ SPNExchange_1706 : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ OccurrenceCount_1216 : 40|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ DiagnosticProjectSPNH3_1214 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultModeIDFMI_1215 : 32|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ DiagnosticProtectSPNM8 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ DiagnosticProtectSPNL8_1214 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BlinkFaultLightStatus_3038 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkStopLightStatus_3039 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkWarningLightStatus_3040 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BlinkProtectLightStatus_3041 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ FaultLightStatus_1213 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StopLightStatus_623 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WarningLightStatus_624 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ProtecLampStatus_987 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2566908873 GCU4_Message: 8 GCU4
+ SG_ ResidualFluidVolume_523697 : 52|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderEffectVolume_523696 : 40|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderPresNorValue_523695 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresNorValue_523694 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Reserve3 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSelfTSt_523700 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSelfTSt_523699 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSelfTeSt_523698 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve2 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelMeasSt_523691 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresMeasSt_523690 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresMeasSt_523689 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve1 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSenAcSt_523687 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSenAcSt_523686 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSenAcSt_523685 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2566908872 GCU3_Message: 8 GCU3
+ SG_ ResidualFluidVolume_523697 : 52|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderEffectVolume_523696 : 40|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderPresNorValue_523695 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresNorValue_523694 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Reserve3 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSelfTSt_523700 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSelfTSt_523699 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSelfTeSt_523698 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve2 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelMeasSt_523691 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresMeasSt_523690 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresMeasSt_523689 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve1 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSenAcSt_523687 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSenAcSt_523686 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSenAcSt_523685 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2566908871 GCU2_Message: 8 GCU2
+ SG_ ResidualFluidVolume_523697 : 52|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderEffectVolume_523696 : 40|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderPresNorValue_523695 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresNorValue_523694 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Reserve3 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSelfTSt_523700 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSelfTSt_523699 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSelfTeSt_523698 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve2 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelMeasSt_523691 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresMeasSt_523690 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresMeasSt_523689 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve1 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSenAcSt_523687 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSenAcSt_523686 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSenAcSt_523685 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2566908870 GCU1_Message: 8 GCU1
+ SG_ ResidualFluidVolume_523697 : 52|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderEffectVolume_523696 : 40|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderPresNorValue_523695 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BufTankPresNorValue_523694 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Reserve3 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSelfTSt_523700 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSelfTSt_523699 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSelfTeSt_523698 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve2 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelMeasSt_523691 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresMeasSt_523690 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresMeasSt_523689 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve1 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSenAcSt_523687 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSenAcSt_523686 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSenAcSt_523685 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+
+
+
+EV_ EnvKlemme30: 0 [0|1] "" 1 1 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EnvKlemme15: 0 [0|1] "" 0 2 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+CM_ BU_ GCU4 "气瓶单元4 Gas Cylinder Unit";
+CM_ BU_ GCU3 "气瓶单元3 Gas Cylinder Unit";
+CM_ BU_ GCU2 "气瓶单元2 Gas Cylinder Unit";
+CM_ BU_ GCU1 "气瓶单元1 Gas Cylinder Unit";
+CM_ BO_ 3221225472 "This is a message for not used signals, created by Vector CANdb++ DBC OLE DB Provider.";
+CM_ SG_ 3221225472 PGNOfPacketMessage_2569 "PGNOfPacketMessage封包消息的PGN（65226表示DM1消息）
+SPN：2569";
+CM_ SG_ 3221225472 Reserve5_FF "0xFF,保留段";
+CM_ SG_ 3221225472 NumberOfPacketsSplit02_2568 "NumberOfPacketsSplit拆分的数据包个数
+SPN：2568";
+CM_ SG_ 3221225472 MessageTotalLength14_E_2567 "MessageTotalLength14_E_2567  0x0E消息总长度14，SPN：2567";
+CM_ SG_ 3221225472 BroadcastAnnouncement_20 "0x02,比哦是广播通告";
+CM_ BO_ 2566878406 "Gaseous Fuel Leakage Warning";
+CM_ SG_ 2566878406 gassous_reserved_1 "保留，置0xFF";
+CM_ SG_ 2566878406 gasous_fuel_waring "燃气报警器值";
+CM_ SG_ 2566878406 gaseous_reserved "保留位，置0x7";
+CM_ SG_ 2566847686 current_total_volume "总的剩余液量";
+CM_ SG_ 2566847686 current_signal_volume "当前气瓶号对应的单个气瓶的剩余液量";
+CM_ SG_ 2566847686 gas_cylinder_number "气瓶号";
+CM_ SG_ 2566847686 number_of_gas_cylinder "气瓶数量描述";
+CM_ SG_ 2566847686 TotalLiquid_Reserved "保留 置0xFFFFF";
+CM_ SG_ 2566847686 TotalLiquidLevelNormalizedvalue "SPN 523710
+总液位百分比归一化值";
+CM_ SG_ 2566847686 Totaliquidlevel_Reserved "置0xF";
+CM_ SG_ 2566834889 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2566834889 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2566834889 DiagnosticProjectSPNH3_1214 "DiagnosticProjectSPNH8诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2566834889 FaultModeIDFMI_1215 "FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215";
+CM_ SG_ 2566834889 DiagnosticProtectSPNM8 "DiagnosticProtectSPN Middle 8bit诊断项目SPN中8位
+";
+CM_ SG_ 2566834889 DiagnosticProtectSPNL8_1214 "DiagnosticProtectSPN  Low8Bit
+SPN:1214";
+CM_ SG_ 2566834889 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2566834889 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2566834889 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2566834889 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2566834889 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2566834889 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2566834889 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2566834889 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2566834888 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2566834888 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2566834888 DiagnosticProjectSPNH3_1214 "DiagnosticProjectSPNH8诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2566834888 FaultModeIDFMI_1215 "FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215";
+CM_ SG_ 2566834888 DiagnosticProtectSPNM8 "DiagnosticProtectSPN Middle 8bit诊断项目SPN中8位
+";
+CM_ SG_ 2566834888 DiagnosticProtectSPNL8_1214 "DiagnosticProtectSPN  Low8Bit
+SPN:1214";
+CM_ SG_ 2566834888 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2566834888 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2566834888 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2566834888 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2566834888 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2566834888 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2566834888 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2566834888 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2566834887 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2566834887 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2566834887 DiagnosticProjectSPNH3_1214 "DiagnosticProjectSPNH8诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2566834887 FaultModeIDFMI_1215 "FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215";
+CM_ SG_ 2566834887 DiagnosticProtectSPNM8 "DiagnosticProtectSPN Middle 8bit诊断项目SPN中8位
+";
+CM_ SG_ 2566834887 DiagnosticProtectSPNL8_1214 "DiagnosticProtectSPN  Low8Bit
+SPN:1214";
+CM_ SG_ 2566834887 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2566834887 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2566834887 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2566834887 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2566834887 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2566834887 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2566834887 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2566834887 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632712137 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632712137 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632712137 SndErrorDiagnosticProjSPNH3_1214 "SndErrorDiagnosticProjSPNH8第二个错误诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2632712137 FaultModeIDFMI_1215 "FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215";
+CM_ SG_ 2632712137 SndErrorDiagnosticProjSPNM8 "SndErrorDiagnosticProjSPNM3第二个错误诊断项目SPN中3位
+";
+CM_ SG_ 2632712137 SndErrorDiagnosticProjSPNL8_1214 "SecondErrorDiagnosticProjSPNL8第二个错误诊断项目SPN低8位
+SPN1214";
+CM_ SG_ 2632712137 FstErrorDiagnosticProjSPNH3_1214 "FstErrorDiagnosticProjSPNH8第一个错误诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2632712137 FstErrorDiagnosticProjSPNM8 "FstErrorDiagnosticProjSPNM8第一个错误诊断项目SPN中3位
+";
+CM_ SG_ 2632712137 FstErrorDiagnosticProjSPNL8_1214 "FirstErrorDiagnosticProjSPNL8第一个错误诊断项目SPN低8位
+SPN1214";
+CM_ SG_ 2632712137 PacketNumber1 "PacketNumber1数据包编号";
+CM_ SG_ 2632712137 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2632712137 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2632712137 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2632712137 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2632712137 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2632712137 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2632712137 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2632712137 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632712136 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632712136 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632712136 SndErrorDiagnosticProjSPNH3_1214 "SndErrorDiagnosticProjSPNH8第二个错误诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2632712136 FaultModeIDFMI_1215 "FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215";
+CM_ SG_ 2632712136 SndErrorDiagnosticProjSPNM8 "SndErrorDiagnosticProjSPNM3第二个错误诊断项目SPN中3位
+";
+CM_ SG_ 2632712136 SndErrorDiagnosticProjSPNL8_1214 "SecondErrorDiagnosticProjSPNL8第二个错误诊断项目SPN低8位
+SPN1214";
+CM_ SG_ 2632712136 FstErrorDiagnosticProjSPNH3_1214 "FstErrorDiagnosticProjSPNH8第一个错误诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2632712136 FstErrorDiagnosticProjSPNM8 "FstErrorDiagnosticProjSPNM8第一个错误诊断项目SPN中3位
+";
+CM_ SG_ 2632712136 FstErrorDiagnosticProjSPNL8_1214 "FirstErrorDiagnosticProjSPNL8第一个错误诊断项目SPN低8位
+SPN1214";
+CM_ SG_ 2632712136 PacketNumber1 "PacketNumber1数据包编号";
+CM_ SG_ 2632712136 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2632712136 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2632712136 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2632712136 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2632712136 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2632712136 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2632712136 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2632712136 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632712135 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632712135 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632712135 SndErrorDiagnosticProjSPNH3_1214 "SndErrorDiagnosticProjSPNH8第二个错误诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2632712135 FaultModeIDFMI_1215 "FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215";
+CM_ SG_ 2632712135 SndErrorDiagnosticProjSPNM8 "SndErrorDiagnosticProjSPNM3第二个错误诊断项目SPN中3位
+";
+CM_ SG_ 2632712135 SndErrorDiagnosticProjSPNL8_1214 "SecondErrorDiagnosticProjSPNL8第二个错误诊断项目SPN低8位
+SPN1214";
+CM_ SG_ 2632712135 FstErrorDiagnosticProjSPNH3_1214 "FstErrorDiagnosticProjSPNH8第一个错误诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2632712135 FstErrorDiagnosticProjSPNM8 "FstErrorDiagnosticProjSPNM8第一个错误诊断项目SPN中3位
+";
+CM_ SG_ 2632712135 FstErrorDiagnosticProjSPNL8_1214 "FirstErrorDiagnosticProjSPNL8第一个错误诊断项目SPN低8位
+SPN1214";
+CM_ SG_ 2632712135 PacketNumber1 "PacketNumber1数据包编号";
+CM_ SG_ 2632712135 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2632712135 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2632712135 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2632712135 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2632712135 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2632712135 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2632712135 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2632712135 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632777673 PGNOfPacketMessage_2569 "PGNOfPacketMessage封包消息的PGN（65226表示DM1消息）
+SPN：2569";
+CM_ SG_ 2632777673 Reserve5_FF "0xFF,保留段";
+CM_ SG_ 2632777673 NumberOfPacketsSplit02_2568 "NumberOfPacketsSplit拆分的数据包个数
+SPN：2568";
+CM_ SG_ 2632777673 MessageTotalLength10_A_2567 "0x0A,MessageTotalLength10表示消息总长度10
+SPN :2567";
+CM_ SG_ 2632777673 BroadcastAnnouncement_20 "0x02,比哦是广播通告";
+CM_ SG_ 2632777672 PGNOfPacketMessage_2569 "PGNOfPacketMessage封包消息的PGN（65226表示DM1消息）
+SPN：2569";
+CM_ SG_ 2632777672 Reserve5_FF "0xFF,保留段";
+CM_ SG_ 2632777672 NumberOfPacketsSplit02_2568 "NumberOfPacketsSplit拆分的数据包个数
+SPN：2568";
+CM_ SG_ 2632777672 MessageTotalLength10_A_2567 "0x0A,MessageTotalLength10表示消息总长度10
+SPN :2567";
+CM_ SG_ 2632777672 BroadcastAnnouncement_20 "0x02,比哦是广播通告";
+CM_ SG_ 2632777671 PGNOfPacketMessage_2569 "PGNOfPacketMessage封包消息的PGN（65226表示DM1消息）
+SPN：2569";
+CM_ SG_ 2632777671 Reserve5_FF "0xFF,保留段";
+CM_ SG_ 2632777671 NumberOfPacketsSplit02_2568 "NumberOfPacketsSplit拆分的数据包个数
+SPN：2568";
+CM_ SG_ 2632777671 MessageTotalLength10_A_2567 "0x0A,MessageTotalLength10表示消息总长度10
+SPN :2567";
+CM_ SG_ 2632777671 BroadcastAnnouncement_20 "0x02,比哦是广播通告";
+CM_ SG_ 2632763818 Reserved56 "保留，填充为全1";
+CM_ SG_ 2632763818 PGNOfPacketMessageH8 "PGNOfPacketMessage被打包消息的PGN（65227）的高8位";
+CM_ SG_ 2632763818 PGNOfPacketMessageM8 "PGNOfPacketMessage被打包消息的PGN（65227）的中8位";
+CM_ SG_ 2632763818 PGNOfPacketMessageL8 "PGNOfPacketMessage被打包消息的PGN（65227）的低8位";
+CM_ SG_ 2632763818 ExpectPacketNumber "期望接收的数据包编号";
+CM_ SG_ 2632763818 ReceivedPacketNumber "ReceivedPacketNumber可以接收的数据包个数";
+CM_ SG_ 2632763818 MessageClass_11 "MessageClass_11标志消息列别，此处值为0x11，表示准备发送消息";
+CM_ SG_ 2632763562 Reserved56 "保留，填充为全1";
+CM_ SG_ 2632763562 PGNOfPacketMessageH8 "PGNOfPacketMessage被打包消息的PGN（65227）的高8位";
+CM_ SG_ 2632763562 PGNOfPacketMessageM8 "PGNOfPacketMessage被打包消息的PGN（65227）的中8位";
+CM_ SG_ 2632763562 PGNOfPacketMessageL8 "PGNOfPacketMessage被打包消息的PGN（65227）的低8位";
+CM_ SG_ 2632763562 ExpectPacketNumber "期望接收的数据包编号";
+CM_ SG_ 2632763562 ReceivedPacketNumber "ReceivedPacketNumber可以接收的数据包个数";
+CM_ SG_ 2632763562 MessageClass_11 "MessageClass_11标志消息列别，此处值为0x11，表示准备发送消息";
+CM_ SG_ 2632763306 Reserved56 "保留，填充为全1";
+CM_ SG_ 2632763306 PGNOfPacketMessageH8 "PGNOfPacketMessage被打包消息的PGN（65227）的高8位";
+CM_ SG_ 2632763306 PGNOfPacketMessageM8 "PGNOfPacketMessage被打包消息的PGN（65227）的中8位";
+CM_ SG_ 2632763306 PGNOfPacketMessageL8 "PGNOfPacketMessage被打包消息的PGN（65227）的低8位";
+CM_ SG_ 2632763306 ExpectPacketNumber "期望接收的数据包编号";
+CM_ SG_ 2632763306 ReceivedPacketNumber "ReceivedPacketNumber可以接收的数据包个数";
+CM_ SG_ 2632763306 MessageClass_11 "MessageClass_11标志消息列别，此处值为0x11，表示准备发送消息";
+CM_ BO_ 2632755913 "变送器发送的请求消息";
+CM_ SG_ 2632755913 Reserve5_FF "0xFF,保留段";
+CM_ SG_ 2632755913 PGNOfPacketMessageH8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的高8位
+";
+CM_ SG_ 2632755913 PGNOfPacketMessageM8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的中8位
+";
+CM_ SG_ 2632755913 PGNOfPacketMessageL8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的低8位
+";
+CM_ SG_ 2632755913 NumberOfPacketsSplit04_2568 "NumberOfPacketsSplit04拆分的数据包4个
+SPN：2568";
+CM_ SG_ 2632755913 MessageTotalLength26_1A_2567 "0x1A,MessageTotalLength26表示消息总长度26
+SPN :2567";
+CM_ SG_ 2632755913 RequestMsg_10 "RequestMsg_10 0x10,表示请求发送消息";
+CM_ BO_ 2632755912 "变送器发送的请求消息";
+CM_ SG_ 2632755912 Reserve5_FF "0xFF,保留段";
+CM_ SG_ 2632755912 PGNOfPacketMessageH8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的高8位
+";
+CM_ SG_ 2632755912 PGNOfPacketMessageM8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的中8位
+";
+CM_ SG_ 2632755912 PGNOfPacketMessageL8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的低8位
+";
+CM_ SG_ 2632755912 NumberOfPacketsSplit04_2568 "NumberOfPacketsSplit04拆分的数据包4个
+SPN：2568";
+CM_ SG_ 2632755912 MessageTotalLength26_1A_2567 "0x1A,MessageTotalLength26表示消息总长度26
+SPN :2567";
+CM_ SG_ 2632755912 RequestMsg_10 "RequestMsg_10 0x10,表示请求发送消息";
+CM_ BO_ 2632755911 "变送器发送的请求消息";
+CM_ SG_ 2632755911 Reserve5_FF "0xFF,保留段";
+CM_ SG_ 2632755911 PGNOfPacketMessageH8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的高8位
+";
+CM_ SG_ 2632755911 PGNOfPacketMessageM8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的中8位
+";
+CM_ SG_ 2632755911 PGNOfPacketMessageL8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的低8位
+";
+CM_ SG_ 2632755911 NumberOfPacketsSplit04_2568 "NumberOfPacketsSplit04拆分的数据包4个
+SPN：2568";
+CM_ SG_ 2632755911 MessageTotalLength26_1A_2567 "0x1A,MessageTotalLength26表示消息总长度26
+SPN :2567";
+CM_ SG_ 2632755911 RequestMsg_10 "RequestMsg_10 0x10,表示请求发送消息";
+CM_ SG_ 2632690377 SPNExchange "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632690377 OccurrenceCount "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632690377 FMI_Upoverflow "FMI,下溢出，00010
+SPN：1215FMI,下溢出，00010
+SPN：1215FMI,下溢出，00010
+SPN：1215";
+CM_ SG_ 2632690377 LiquidLevelDiagProjH3 "LiquidLevelDiagProjSPNH3_1214液位诊断项目SPN523691，高3位
+SPN：1214";
+CM_ SG_ 2632690377 LiquidLevelDiagProjM8 "LiquidLevelDiagProjSPNM8_1214液位诊断项目SPN523691，中8位
+SPN：1214";
+CM_ SG_ 2632690377 LiquidLevelDiagProjL8 "LiquidLevelDiagProjSPNL8_1214液位诊断项目SPN523691，低8位
+SPN：1214";
+CM_ SG_ 2632690377 LiquidLevelDiagProjSPNH3 "LiquidLevelDiagProjSPNH3_1214液位诊断项目SPN523691，高3位
+SPN：1214";
+CM_ SG_ 2632690377 LiquidLevelDiagProjSPNM8 "LiquidLevelDiagProjSPNM8_1214液位诊断项目SPN523691，中8位
+SPN：1214";
+CM_ SG_ 2632690377 LiquidLevelDiagProjSPNL8 "LiquidLevelDiagProjSPNL8_1214液位诊断项目SPN523691，低8位
+SPN：1214";
+CM_ SG_ 2632690377 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632690377 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632690377 FMI_Underoverflow "FMI,下溢出，00001
+SPN：1215FMI,下溢出，00001
+SPN：1215FMI,下溢出，00001
+SPN：1215";
+CM_ SG_ 2632690377 BufTankPresDiagProjSPNH3 "BufTankPresDiagProjSPNH3缓冲罐压力诊断项目SPN523690，高3位
+BufTankPresDiagProjSPNH3_1214缓冲罐压力诊断项目SPN523689，高3位
+BufTankPresDiagProjSPNH8_1214缓冲罐压力诊断项目SPN523689，高8位
+";
+CM_ SG_ 2632690377 BufTankPresDiagProjSPNM8 "BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523690，中8位
+BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523689，中8位
+BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523689，中8位
+";
+CM_ SG_ 2632690377 BufTankPresDiagProjSPNL8 "BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523690，低8位
+SPN：1214";
+CM_ SG_ 2632690377 GasCylinderPresDiagProjectM8 "GasCylinderPresDiagProject气瓶压力诊断项目中8位
+SPN:523690";
+CM_ SG_ 2632690377 GasCylinderPresDiagProjectL8 "GasCylinderPresDiagProject气瓶压力诊断项目低8位
+SPN:523690";
+CM_ SG_ 2632690377 BufTankPresDiagProjSPNL8_1214 "BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523689，低8位
+SPN：1214BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523689，低8位
+SPN：1214";
+CM_ SG_ 2632690377 BufTankPresDiagProjSPNH8_1214 "BufTankPresDiagProjSPNH8_1214缓冲罐压力诊断项目SPN523689，高8位
+SPN：1214";
+CM_ SG_ 2632690377 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2632690377 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2632690377 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2632690377 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2632690377 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2632690377 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2632690377 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2632690377 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632690377 PacketNumber1 "PacketNumber1数据包编号";
+CM_ SG_ 2632690376 SPNExchange "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632690376 OccurrenceCount "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632690376 FMI_Upoverflow "FMI,下溢出，00010
+SPN：1215FMI,下溢出，00010
+SPN：1215FMI,下溢出，00010
+SPN：1215";
+CM_ SG_ 2632690376 LiquidLevelDiagProjH3 "LiquidLevelDiagProjSPNH3_1214液位诊断项目SPN523691，高3位
+SPN：1214";
+CM_ SG_ 2632690376 LiquidLevelDiagProjM8 "LiquidLevelDiagProjSPNM8_1214液位诊断项目SPN523691，中8位
+SPN：1214";
+CM_ SG_ 2632690376 LiquidLevelDiagProjL8 "LiquidLevelDiagProjSPNL8_1214液位诊断项目SPN523691，低8位
+SPN：1214";
+CM_ SG_ 2632690376 LiquidLevelDiagProjSPNH3 "LiquidLevelDiagProjSPNH3_1214液位诊断项目SPN523691，高3位
+SPN：1214";
+CM_ SG_ 2632690376 LiquidLevelDiagProjSPNM8 "LiquidLevelDiagProjSPNM8_1214液位诊断项目SPN523691，中8位
+SPN：1214";
+CM_ SG_ 2632690376 LiquidLevelDiagProjSPNL8 "LiquidLevelDiagProjSPNL8_1214液位诊断项目SPN523691，低8位
+SPN：1214";
+CM_ SG_ 2632690376 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632690376 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632690376 FMI_Underoverflow "FMI,下溢出，00001
+SPN：1215FMI,下溢出，00001
+SPN：1215FMI,下溢出，00001
+SPN：1215";
+CM_ SG_ 2632690376 BufTankPresDiagProjSPNH3 "BufTankPresDiagProjSPNH3缓冲罐压力诊断项目SPN523690，高3位
+BufTankPresDiagProjSPNH3_1214缓冲罐压力诊断项目SPN523689，高3位
+BufTankPresDiagProjSPNH8_1214缓冲罐压力诊断项目SPN523689，高8位
+";
+CM_ SG_ 2632690376 BufTankPresDiagProjSPNM8 "BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523690，中8位
+BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523689，中8位
+BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523689，中8位
+";
+CM_ SG_ 2632690376 BufTankPresDiagProjSPNL8 "BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523690，低8位
+SPN：1214";
+CM_ SG_ 2632690376 GasCylinderPresDiagProjectM8 "GasCylinderPresDiagProject气瓶压力诊断项目中8位
+SPN:523690";
+CM_ SG_ 2632690376 GasCylinderPresDiagProjectL8 "GasCylinderPresDiagProject气瓶压力诊断项目低8位
+SPN:523690";
+CM_ SG_ 2632690376 BufTankPresDiagProjSPNL8_1214 "BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523689，低8位
+SPN：1214BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523689，低8位
+SPN：1214";
+CM_ SG_ 2632690376 BufTankPresDiagProjSPNH8_1214 "BufTankPresDiagProjSPNH8_1214缓冲罐压力诊断项目SPN523689，高8位
+SPN：1214";
+CM_ SG_ 2632690376 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2632690376 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2632690376 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2632690376 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2632690376 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2632690376 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2632690376 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2632690376 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632690376 PacketNumber1 "PacketNumber1数据包编号";
+CM_ SG_ 2632690375 SPNExchange "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632690375 OccurrenceCount "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632690375 FMI_Upoverflow "FMI,下溢出，00010
+SPN：1215FMI,下溢出，00010
+SPN：1215FMI,下溢出，00010
+SPN：1215";
+CM_ SG_ 2632690375 LiquidLevelDiagProjH3 "LiquidLevelDiagProjSPNH3_1214液位诊断项目SPN523691，高3位
+SPN：1214";
+CM_ SG_ 2632690375 LiquidLevelDiagProjM8 "LiquidLevelDiagProjSPNM8_1214液位诊断项目SPN523691，中8位
+SPN：1214";
+CM_ SG_ 2632690375 LiquidLevelDiagProjL8 "LiquidLevelDiagProjSPNL8_1214液位诊断项目SPN523691，低8位
+SPN：1214";
+CM_ SG_ 2632690375 LiquidLevelDiagProjSPNH3 "LiquidLevelDiagProjSPNH3_1214液位诊断项目SPN523691，高3位
+SPN：1214";
+CM_ SG_ 2632690375 LiquidLevelDiagProjSPNM8 "LiquidLevelDiagProjSPNM8_1214液位诊断项目SPN523691，中8位
+SPN：1214";
+CM_ SG_ 2632690375 LiquidLevelDiagProjSPNL8 "LiquidLevelDiagProjSPNL8_1214液位诊断项目SPN523691，低8位
+SPN：1214";
+CM_ SG_ 2632690375 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632690375 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632690375 FMI_Underoverflow "FMI,下溢出，00001
+SPN：1215FMI,下溢出，00001
+SPN：1215FMI,下溢出，00001
+SPN：1215";
+CM_ SG_ 2632690375 BufTankPresDiagProjSPNH3 "BufTankPresDiagProjSPNH3缓冲罐压力诊断项目SPN523690，高3位
+BufTankPresDiagProjSPNH3_1214缓冲罐压力诊断项目SPN523689，高3位
+BufTankPresDiagProjSPNH8_1214缓冲罐压力诊断项目SPN523689，高8位
+";
+CM_ SG_ 2632690375 BufTankPresDiagProjSPNM8 "BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523690，中8位
+BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523689，中8位
+BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523689，中8位
+";
+CM_ SG_ 2632690375 BufTankPresDiagProjSPNL8 "BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523690，低8位
+SPN：1214";
+CM_ SG_ 2632690375 GasCylinderPresDiagProjectM8 "GasCylinderPresDiagProject气瓶压力诊断项目中8位
+SPN:523690";
+CM_ SG_ 2632690375 GasCylinderPresDiagProjectL8 "GasCylinderPresDiagProject气瓶压力诊断项目低8位
+SPN:523690";
+CM_ SG_ 2632690375 BufTankPresDiagProjSPNL8_1214 "BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523689，低8位
+SPN：1214BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523689，低8位
+SPN：1214";
+CM_ SG_ 2632690375 BufTankPresDiagProjSPNH8_1214 "BufTankPresDiagProjSPNH8_1214缓冲罐压力诊断项目SPN523689，高8位
+SPN：1214";
+CM_ SG_ 2632690375 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2632690375 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2632690375 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2632690375 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2632690375 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2632690375 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2632690375 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2632690375 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632690375 PacketNumber1 "PacketNumber1数据包编号";
+CM_ SG_ 2632690374 SPNExchange "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632690374 OccurrenceCount "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632690374 FMI_Upoverflow "FMI,下溢出，00010
+SPN：1215FMI,下溢出，00010
+SPN：1215FMI,下溢出，00010
+SPN：1215";
+CM_ SG_ 2632690374 LiquidLevelDiagProjH3 "LiquidLevelDiagProjSPNH3_1214液位诊断项目SPN523691，高3位
+SPN：1214";
+CM_ SG_ 2632690374 LiquidLevelDiagProjM8 "LiquidLevelDiagProjSPNM8_1214液位诊断项目SPN523691，中8位
+SPN：1214";
+CM_ SG_ 2632690374 LiquidLevelDiagProjL8 "LiquidLevelDiagProjSPNL8_1214液位诊断项目SPN523691，低8位
+SPN：1214";
+CM_ SG_ 2632690374 LiquidLevelDiagProjSPNH3 "LiquidLevelDiagProjSPNH3_1214液位诊断项目SPN523691，高3位
+SPN：1214";
+CM_ SG_ 2632690374 LiquidLevelDiagProjSPNM8 "LiquidLevelDiagProjSPNM8_1214液位诊断项目SPN523691，中8位
+SPN：1214";
+CM_ SG_ 2632690374 LiquidLevelDiagProjSPNL8 "LiquidLevelDiagProjSPNL8_1214液位诊断项目SPN523691，低8位
+SPN：1214";
+CM_ SG_ 2632690374 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632690374 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632690374 FMI_Underoverflow "FMI,下溢出，00001
+SPN：1215FMI,下溢出，00001
+SPN：1215FMI,下溢出，00001
+SPN：1215";
+CM_ SG_ 2632690374 BufTankPresDiagProjSPNH3 "BufTankPresDiagProjSPNH3缓冲罐压力诊断项目SPN523690，高3位
+BufTankPresDiagProjSPNH3_1214缓冲罐压力诊断项目SPN523689，高3位
+BufTankPresDiagProjSPNH8_1214缓冲罐压力诊断项目SPN523689，高8位
+";
+CM_ SG_ 2632690374 BufTankPresDiagProjSPNM8 "BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523690，中8位
+BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523689，中8位
+BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523689，中8位
+";
+CM_ SG_ 2632690374 BufTankPresDiagProjSPNL8 "BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523690，低8位
+SPN：1214";
+CM_ SG_ 2632690374 GasCylinderPresDiagProjectM8 "GasCylinderPresDiagProject气瓶压力诊断项目中8位
+SPN:523690";
+CM_ SG_ 2632690374 GasCylinderPresDiagProjectL8 "GasCylinderPresDiagProject气瓶压力诊断项目低8位
+SPN:523690";
+CM_ SG_ 2632690374 BufTankPresDiagProjSPNL8_1214 "BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523689，低8位
+SPN：1214BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523689，低8位
+SPN：1214";
+CM_ SG_ 2632690374 BufTankPresDiagProjSPNH8_1214 "BufTankPresDiagProjSPNH8_1214缓冲罐压力诊断项目SPN523689，高8位
+SPN：1214";
+CM_ SG_ 2632690374 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2632690374 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2632690374 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2632690374 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2632690374 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2632690374 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2632690374 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2632690374 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632690374 PacketNumber1 "PacketNumber1数据包编号";
+CM_ SG_ 2632763050 Reserved56 "保留，填充为全1";
+CM_ SG_ 2632763050 PGNOfPacketMessageH8 "PGNOfPacketMessage被打包消息的PGN（65227）的高8位";
+CM_ SG_ 2632763050 PGNOfPacketMessageM8 "PGNOfPacketMessage被打包消息的PGN（65227）的中8位";
+CM_ SG_ 2632763050 PGNOfPacketMessageL8 "PGNOfPacketMessage被打包消息的PGN（65227）的低8位";
+CM_ SG_ 2632763050 ExpectPacketNumber "期望接收的数据包编号";
+CM_ SG_ 2632763050 ReceivedPacketNumber "ReceivedPacketNumber可以接收的数据包个数";
+CM_ SG_ 2632763050 MessageClass_11 "MessageClass_11标志消息列别，此处值为0x11，表示准备发送消息";
+CM_ BO_ 2632755910 "变送器发送的请求消息";
+CM_ SG_ 2632755910 Reserve5_FF "0xFF,保留段";
+CM_ SG_ 2632755910 PGNOfPacketMessageH8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的高8位
+";
+CM_ SG_ 2632755910 PGNOfPacketMessageM8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的中8位
+";
+CM_ SG_ 2632755910 PGNOfPacketMessageL8 "PGNOfPacketMessage被打包消息的PGN（65227表示DM2消息）的低8位
+";
+CM_ SG_ 2632755910 NumberOfPacketsSplit04_2568 "NumberOfPacketsSplit04拆分的数据包4个
+SPN：2568";
+CM_ SG_ 2632755910 MessageTotalLength26_1A_2567 "0x1A,MessageTotalLength26表示消息总长度26
+SPN :2567";
+CM_ SG_ 2632755910 RequestMsg_10 "RequestMsg_10 0x10,表示请求发送消息";
+CM_ SG_ 2177810418 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2177810418 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2177810418 LiquidLevelDiagProjSPNH3_1214 "LiquidLevelDiagProjSPNH3_1214液位诊断项目SPN523691，高3位
+SPN：1214";
+CM_ SG_ 2177810418 FaultModeIDFMI_1215 "FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215";
+CM_ SG_ 2177810418 LiquidLevelDiagProjSPNM8_1214 "LiquidLevelDiagProjSPNM8_1214液位诊断项目SPN523691，中8位
+SPN：1214";
+CM_ SG_ 2177810418 LiquidLevelDiagProjSPNL8_1214 "LiquidLevelDiagProjSPNL8_1214液位诊断项目SPN523691，低8位
+SPN：1214";
+CM_ SG_ 2177810418 GasCylnidPresDiagProjSPNH3_1214 "GasCylniderPresDiagProjSPNH3_1214气瓶压力诊断项目SPN523690，高3位
+SPN：1214";
+CM_ SG_ 2177810418 GasCylnidPresDiagProjSPNM8_1214 "GasCylniderPresDiagProjSPNM8_1214气瓶压力诊断项目SPN523690，中8位
+SPN：1214";
+CM_ SG_ 2177810418 GasCylnidPresDiagProjSPNL8_1214 "GasCylniderPresDiagProjSPNL8_1214气瓶压力诊断项目SPN523690，低8位
+SPN：1214";
+CM_ SG_ 2177810418 PacketNumber1 "PacketNumber1数据包编号";
+CM_ SG_ 2177810418 BufTankPresDiagProjSPNH8_1214 "BufTankPresDiagProjSPNH8_1214缓冲罐压力诊断项目SPN523689，高8位
+SPN：1214";
+CM_ SG_ 2177810418 BufTankPresDiagProjSPNM8 "BufTankPresDiagProjSPNM8缓冲罐压力诊断项目SPN523689，中8位
+";
+CM_ SG_ 2177810418 BufTankPresDiagProjSPNL8_1214 "BufTankPresDiagProjSPNL8_1214缓冲罐压力诊断项目SPN523689，低8位
+SPN：1214";
+CM_ SG_ 2177810418 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2177810418 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2177810418 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2177810418 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2177810418 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2177810418 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2177810418 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2177810418 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632712134 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2632712134 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2632712134 SndErrorDiagnosticProjSPNH3_1214 "SndErrorDiagnosticProjSPNH8第二个错误诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2632712134 FaultModeIDFMI_1215 "FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215";
+CM_ SG_ 2632712134 SndErrorDiagnosticProjSPNM8 "SndErrorDiagnosticProjSPNM3第二个错误诊断项目SPN中3位
+";
+CM_ SG_ 2632712134 SndErrorDiagnosticProjSPNL8_1214 "SecondErrorDiagnosticProjSPNL8第二个错误诊断项目SPN低8位
+SPN1214";
+CM_ SG_ 2632712134 FstErrorDiagnosticProjSPNH3_1214 "FstErrorDiagnosticProjSPNH8第一个错误诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2632712134 FstErrorDiagnosticProjSPNM8 "FstErrorDiagnosticProjSPNM8第一个错误诊断项目SPN中3位
+";
+CM_ SG_ 2632712134 FstErrorDiagnosticProjSPNL8_1214 "FirstErrorDiagnosticProjSPNL8第一个错误诊断项目SPN低8位
+SPN1214";
+CM_ SG_ 2632712134 PacketNumber1 "PacketNumber1数据包编号";
+CM_ SG_ 2632712134 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2632712134 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2632712134 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2632712134 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2632712134 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2632712134 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2632712134 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2632712134 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2632777670 PGNOfPacketMessage_2569 "PGNOfPacketMessage封包消息的PGN（65226表示DM1消息）
+SPN：2569";
+CM_ SG_ 2632777670 Reserve5_FF "0xFF,保留段";
+CM_ SG_ 2632777670 NumberOfPacketsSplit02_2568 "NumberOfPacketsSplit拆分的数据包个数
+SPN：2568";
+CM_ SG_ 2632777670 MessageTotalLength10_A_2567 "0x0A,MessageTotalLength10表示消息总长度10
+SPN :2567";
+CM_ SG_ 2632777670 BroadcastAnnouncement_20 "0x02,比哦是广播通告";
+CM_ SG_ 2566834886 SPNExchange_1706 "SPNExchangeSPN转换方式：0
+SPN:1706";
+CM_ SG_ 2566834886 OccurrenceCount_1216 "frequency发生次数
+SPN：1216
+";
+CM_ SG_ 2566834886 DiagnosticProjectSPNH3_1214 "DiagnosticProjectSPNH8诊断项目SPN高8位
+SPN：1214";
+CM_ SG_ 2566834886 FaultModeIDFMI_1215 "FaultModeIDFMI  00001:下溢，00010：上溢，故障模式标识符FMI
+ SPN：1215";
+CM_ SG_ 2566834886 DiagnosticProtectSPNM8 "DiagnosticProtectSPN Middle 8bit诊断项目SPN中8位
+";
+CM_ SG_ 2566834886 DiagnosticProtectSPNL8_1214 "DiagnosticProtectSPN  Low8Bit
+SPN:1214";
+CM_ SG_ 2566834886 BlinkFaultLightStatus_3038 "BlinkFaultLightStatus闪烁故障灯状态
+SPN：3038";
+CM_ SG_ 2566834886 BlinkStopLightStatus_3039 "BlinkStopLightStatus闪烁停止灯状态
+SPN：3039";
+CM_ SG_ 2566834886 BlinkWarningLightStatus_3040 "BlinkWarningLightStatus闪烁警告灯状态
+SPN：3040";
+CM_ SG_ 2566834886 BlinkProtectLightStatus_3041 "BlinkingProtectionLightStatus闪烁保护灯状态
+SPN:3041";
+CM_ SG_ 2566834886 FaultLightStatus_1213 "FaultLightStatus状态故障灯
+SPN:1213";
+CM_ SG_ 2566834886 StopLightStatus_623 "StopLightStatus停车灯状态
+SPN :623";
+CM_ SG_ 2566834886 WarningLightStatus_624 "WarningLightStatus停车灯状态
+SPN：624";
+CM_ SG_ 2566834886 ProtecLampStatus_987 "ProtecLampStatus保护灯状态
+SPN：987";
+CM_ SG_ 2566908873 ResidualFluidVolume_523697 "Residual fluid volume剩余液量/测量值为气瓶内液体体积值
+SPN：523697";
+CM_ SG_ 2566908873 GasCylinderEffectVolume_523696 "GasCylinderEffectiveVolume气瓶有效容积
+SPN：523696";
+CM_ SG_ 2566908873 GasCylinderPresNorValue_523695 "Gas Cylinder Pressure Normalized Value 气瓶压力归一化值
+SPN：523695";
+CM_ SG_ 2566908873 BufTankPresNorValue_523694 "buffer tank pressure normalized value缓冲罐压力归一化值
+SPN：523695";
+CM_ SG_ 2566908873 Reserve3 "Byte3的保留位";
+CM_ SG_ 2566908873 LiquidLevelSelfTSt_523700 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523700";
+CM_ SG_ 2566908873 GasCylinderPresSelfTSt_523699 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523699";
+CM_ SG_ 2566908873 BufTankPresSelfTeSt_523698 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN :523698";
+CM_ SG_ 2566908873 Reserve2 "Byte2的保留位";
+CM_ SG_ 2566908873 LiquidLevelMeasSt_523691 "LiquidLevelMeasurementStatus液位测量值状态
+PGN：523691";
+CM_ SG_ 2566908873 GasCylinderPresMeasSt_523690 "GasCylinderPressureMeasurementStatus气瓶压力测量值状态
+SPN:523690";
+CM_ SG_ 2566908873 BufTankPresMeasSt_523689 "Buffer tank pressure measurement status缓冲罐压力测量值状态
+SPN：523689";
+CM_ SG_ 2566908873 Reserve1 "Byte1的保留位";
+CM_ SG_ 2566908873 LiquidLevelSenAcSt_523687 "liquid level sensor Access state液位传感器接入状态
+SPN：523687";
+CM_ SG_ 2566908873 GasCylinderPresSenAcSt_523686 "Gas cylinder pressure sensor access status气瓶压力传感器接入状态
+SPN:523686";
+CM_ SG_ 2566908873 BufTankPresSenAcSt_523685 "BufferTankPressureSensorAccessStatus 缓冲罐压力传感器接入状态
+SPN：523685";
+CM_ SG_ 2566908872 ResidualFluidVolume_523697 "Residual fluid volume剩余液量/测量值为气瓶内液体体积值
+SPN：523697";
+CM_ SG_ 2566908872 GasCylinderEffectVolume_523696 "GasCylinderEffectiveVolume气瓶有效容积
+SPN：523696";
+CM_ SG_ 2566908872 GasCylinderPresNorValue_523695 "Gas Cylinder Pressure Normalized Value 气瓶压力归一化值
+SPN：523695";
+CM_ SG_ 2566908872 BufTankPresNorValue_523694 "buffer tank pressure normalized value缓冲罐压力归一化值
+SPN：523695";
+CM_ SG_ 2566908872 Reserve3 "Byte3的保留位";
+CM_ SG_ 2566908872 LiquidLevelSelfTSt_523700 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523700";
+CM_ SG_ 2566908872 GasCylinderPresSelfTSt_523699 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523699";
+CM_ SG_ 2566908872 BufTankPresSelfTeSt_523698 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN :523698";
+CM_ SG_ 2566908872 Reserve2 "Byte2的保留位";
+CM_ SG_ 2566908872 LiquidLevelMeasSt_523691 "LiquidLevelMeasurementStatus液位测量值状态
+PGN：523691";
+CM_ SG_ 2566908872 GasCylinderPresMeasSt_523690 "GasCylinderPressureMeasurementStatus气瓶压力测量值状态
+SPN:523690";
+CM_ SG_ 2566908872 BufTankPresMeasSt_523689 "Buffer tank pressure measurement status缓冲罐压力测量值状态
+SPN：523689";
+CM_ SG_ 2566908872 Reserve1 "Byte1的保留位";
+CM_ SG_ 2566908872 LiquidLevelSenAcSt_523687 "liquid level sensor Access state液位传感器接入状态
+SPN：523687";
+CM_ SG_ 2566908872 GasCylinderPresSenAcSt_523686 "Gas cylinder pressure sensor access status气瓶压力传感器接入状态
+SPN:523686";
+CM_ SG_ 2566908872 BufTankPresSenAcSt_523685 "BufferTankPressureSensorAccessStatus 缓冲罐压力传感器接入状态
+SPN：523685";
+CM_ SG_ 2566908871 ResidualFluidVolume_523697 "Residual fluid volume剩余液量/测量值为气瓶内液体体积值
+SPN：523697";
+CM_ SG_ 2566908871 GasCylinderEffectVolume_523696 "GasCylinderEffectiveVolume气瓶有效容积
+SPN：523696";
+CM_ SG_ 2566908871 GasCylinderPresNorValue_523695 "Gas Cylinder Pressure Normalized Value 气瓶压力归一化值
+SPN：523695";
+CM_ SG_ 2566908871 BufTankPresNorValue_523694 "buffer tank pressure normalized value缓冲罐压力归一化值
+SPN：523695";
+CM_ SG_ 2566908871 Reserve3 "Byte3的保留位";
+CM_ SG_ 2566908871 LiquidLevelSelfTSt_523700 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523700";
+CM_ SG_ 2566908871 GasCylinderPresSelfTSt_523699 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523699";
+CM_ SG_ 2566908871 BufTankPresSelfTeSt_523698 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN :523698";
+CM_ SG_ 2566908871 Reserve2 "Byte2的保留位";
+CM_ SG_ 2566908871 LiquidLevelMeasSt_523691 "LiquidLevelMeasurementStatus液位测量值状态
+PGN：523691";
+CM_ SG_ 2566908871 GasCylinderPresMeasSt_523690 "GasCylinderPressureMeasurementStatus气瓶压力测量值状态
+SPN:523690";
+CM_ SG_ 2566908871 BufTankPresMeasSt_523689 "Buffer tank pressure measurement status缓冲罐压力测量值状态
+SPN：523689";
+CM_ SG_ 2566908871 Reserve1 "Byte1的保留位";
+CM_ SG_ 2566908871 LiquidLevelSenAcSt_523687 "liquid level sensor Access state液位传感器接入状态
+SPN：523687";
+CM_ SG_ 2566908871 GasCylinderPresSenAcSt_523686 "Gas cylinder pressure sensor access status气瓶压力传感器接入状态
+SPN:523686";
+CM_ SG_ 2566908871 BufTankPresSenAcSt_523685 "BufferTankPressureSensorAccessStatus 缓冲罐压力传感器接入状态
+SPN：523685";
+CM_ SG_ 2566908870 ResidualFluidVolume_523697 "Residual fluid volume剩余液量/测量值为气瓶内液体体积值
+SPN：523697";
+CM_ SG_ 2566908870 GasCylinderEffectVolume_523696 "GasCylinderEffectiveVolume气瓶有效容积
+SPN：523696";
+CM_ SG_ 2566908870 GasCylinderPresNorValue_523695 "Gas Cylinder Pressure Normalized Value 气瓶压力归一化值
+SPN：523695";
+CM_ SG_ 2566908870 BufTankPresNorValue_523694 "buffer tank pressure normalized value缓冲罐压力归一化值
+SPN：523695";
+CM_ SG_ 2566908870 Reserve3 "Byte3的保留位";
+CM_ SG_ 2566908870 LiquidLevelSelfTSt_523700 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523700";
+CM_ SG_ 2566908870 GasCylinderPresSelfTSt_523699 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523699";
+CM_ SG_ 2566908870 BufTankPresSelfTeSt_523698 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN :523698";
+CM_ SG_ 2566908870 Reserve2 "Byte2的保留位";
+CM_ SG_ 2566908870 LiquidLevelMeasSt_523691 "LiquidLevelMeasurementStatus液位测量值状态
+PGN：523691";
+CM_ SG_ 2566908870 GasCylinderPresMeasSt_523690 "GasCylinderPressureMeasurementStatus气瓶压力测量值状态
+SPN:523690";
+CM_ SG_ 2566908870 BufTankPresMeasSt_523689 "Buffer tank pressure measurement status缓冲罐压力测量值状态
+SPN：523689";
+CM_ SG_ 2566908870 Reserve1 "Byte1的保留位";
+CM_ SG_ 2566908870 LiquidLevelSenAcSt_523687 "liquid level sensor Access state液位传感器接入状态
+SPN：523687";
+CM_ SG_ 2566908870 GasCylinderPresSenAcSt_523686 "Gas cylinder pressure sensor access status气瓶压力传感器接入状态
+SPN:523686";
+CM_ SG_ 2566908870 BufTankPresSenAcSt_523685 "BufferTankPressureSensorAccessStatus 缓冲罐压力传感器接入状态
+SPN：523685";
+BA_DEF_ BU_  "NodeLayerModules" STRING ;
+BA_DEF_ BO_  "GenMsgStartDelayTime" INT 0 65535;
+BA_DEF_ SG_  "NWM-WakeupAllowed" ENUM  "No","Yes";
+BA_DEF_ BO_  "NmMessage" ENUM  "no","yes";
+BA_DEF_ BO_  "GenMsgILSupport" ENUM  "No","Yes";
+BA_DEF_ BU_  "NmNode" ENUM  "no","yes";
+BA_DEF_ BU_  "NmStationAddress" INT 0 63;
+BA_DEF_  "NmBaseAddress" HEX 1024 1087;
+BA_DEF_ BO_  "GenMsgCycleTimeFast" INT 0 50000;
+BA_DEF_  "BusType" STRING ;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 50000;
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 1000;
+BA_DEF_ BO_  "GenMsgNrOfRepetition" INT 0 999999;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "Cyclic","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","IfActive","NoMsgSendType","NotUsed","vector_leerstring";
+BA_DEF_ SG_  "GenSigInactiveValue" INT 0 100000;
+BA_DEF_ SG_  "GenSigSendType" ENUM  "Cyclic","OnWrite","OnWriteWithRepetition","OnChange","OnChangeWithRepetition","IfActive","IfActiveWithRepetition","NoSigSendType","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed";
+BA_DEF_ SG_  "GenSigStartValue" FLOAT 0 100000000000;
+BA_DEF_DEF_  "NodeLayerModules" "CANoeILNLVector.dll";
+BA_DEF_DEF_  "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_  "NWM-WakeupAllowed" "";
+BA_DEF_DEF_  "NmMessage" "no";
+BA_DEF_DEF_  "GenMsgILSupport" "Yes";
+BA_DEF_DEF_  "NmNode" "no";
+BA_DEF_DEF_  "NmStationAddress" 0;
+BA_DEF_DEF_  "NmBaseAddress" 1024;
+BA_DEF_DEF_  "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_  "BusType" "";
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "GenMsgNrOfRepetition" 0;
+BA_DEF_DEF_  "GenMsgSendType" "NoMsgSendType";
+BA_DEF_DEF_  "GenSigInactiveValue" 0;
+BA_DEF_DEF_  "GenSigSendType" "Cyclic";
+BA_DEF_DEF_  "GenSigStartValue" 0;
+BA_ "NmStationAddress" BU_ ECU 0;
+BA_ "NmStationAddress" BU_ GCU4 0;
+BA_ "NmStationAddress" BU_ GCU3 0;
+BA_ "NmStationAddress" BU_ GCU2 0;
+BA_ "NmStationAddress" BU_ GCU1 0;
+BA_ "GenMsgCycleTime" BO_ 2566878406 1000;
+BA_ "GenMsgCycleTime" BO_ 2566847686 1000;
+BA_ "GenMsgCycleTime" BO_ 2566834889 1000;
+BA_ "GenMsgCycleTime" BO_ 2566834888 1000;
+BA_ "GenMsgCycleTime" BO_ 2566834887 1000;
+BA_ "GenMsgCycleTime" BO_ 2632712137 1000;
+BA_ "GenMsgCycleTime" BO_ 2632712136 1000;
+BA_ "GenMsgCycleTime" BO_ 2632712135 1000;
+BA_ "GenMsgCycleTime" BO_ 2632777673 1000;
+BA_ "GenMsgCycleTime" BO_ 2632777672 1000;
+BA_ "GenMsgCycleTime" BO_ 2632777671 1000;
+BA_ "GenMsgCycleTime" BO_ 2632755913 1000;
+BA_ "GenMsgCycleTime" BO_ 2632755912 1000;
+BA_ "GenMsgCycleTime" BO_ 2632755911 1000;
+BA_ "GenMsgCycleTime" BO_ 2632755910 1000;
+BA_ "GenMsgCycleTime" BO_ 2177810418 1000;
+BA_ "GenMsgCycleTime" BO_ 2632712134 1000;
+BA_ "GenMsgCycleTime" BO_ 2632777670 1000;
+BA_ "GenMsgCycleTime" BO_ 2566834886 1000;
+BA_ "GenMsgCycleTime" BO_ 2566908873 1000;
+BA_ "GenMsgCycleTime" BO_ 2566908872 1000;
+BA_ "GenMsgCycleTime" BO_ 2566908871 1000;
+BA_ "GenMsgCycleTime" BO_ 2566908870 1000;
+BA_ "GenSigStartValue" SG_ 2566847686 TotalLiquid_Reserved 0;
+BA_ "GenSigStartValue" SG_ 2566847686 Totaliquidlevel_Reserved 15;
+VAL_ 2566834889 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2566834889 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2566834889 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2566834889 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2566834889 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834889 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834889 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834889 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834888 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2566834888 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2566834888 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2566834888 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2566834888 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834888 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834888 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834888 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834887 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2566834887 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2566834887 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2566834887 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2566834887 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834887 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834887 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834887 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712137 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632712137 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632712137 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632712137 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632712137 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712137 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712137 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712137 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712136 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632712136 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632712136 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632712136 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632712136 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712136 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712136 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712136 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712135 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632712135 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632712135 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632712135 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632712135 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712135 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712135 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712135 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690377 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632690377 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632690377 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632690377 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632690377 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690377 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690377 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690377 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690376 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632690376 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632690376 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632690376 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632690376 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690376 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690376 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690376 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690375 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632690375 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632690375 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632690375 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632690375 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690375 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690375 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690375 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690374 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632690374 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632690374 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632690374 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632690374 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690374 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690374 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632690374 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2177810418 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2177810418 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2177810418 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2177810418 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2177810418 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2177810418 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2177810418 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2177810418 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712134 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632712134 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2632712134 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632712134 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2632712134 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712134 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712134 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2632712134 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834886 BlinkFaultLightStatus_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2566834886 BlinkStopLightStatus_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_ 2566834886 BlinkWarningLightStatus_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2566834886 BlinkProtectLightStatus_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_ 2566834886 FaultLightStatus_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834886 StopLightStatus_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834886 WarningLightStatus_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566834886 ProtecLampStatus_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_ 2566908873 LiquidLevelSelfTSt_523700 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908873 GasCylinderPresSelfTSt_523699 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908873 BufTankPresSelfTeSt_523698 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908873 LiquidLevelMeasSt_523691 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_ 2566908873 GasCylinderPresMeasSt_523690 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_ 2566908873 BufTankPresMeasSt_523689 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_ 2566908873 LiquidLevelSenAcSt_523687 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+VAL_ 2566908873 GasCylinderPresSenAcSt_523686 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+VAL_ 2566908873 BufTankPresSenAcSt_523685 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+VAL_ 2566908872 LiquidLevelSelfTSt_523700 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908872 GasCylinderPresSelfTSt_523699 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908872 BufTankPresSelfTeSt_523698 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908872 LiquidLevelMeasSt_523691 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_ 2566908872 GasCylinderPresMeasSt_523690 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_ 2566908872 BufTankPresMeasSt_523689 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_ 2566908872 LiquidLevelSenAcSt_523687 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+VAL_ 2566908872 GasCylinderPresSenAcSt_523686 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+VAL_ 2566908872 BufTankPresSenAcSt_523685 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+VAL_ 2566908871 LiquidLevelSelfTSt_523700 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908871 GasCylinderPresSelfTSt_523699 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908871 BufTankPresSelfTeSt_523698 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908871 LiquidLevelMeasSt_523691 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_ 2566908871 GasCylinderPresMeasSt_523690 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_ 2566908871 BufTankPresMeasSt_523689 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_ 2566908871 LiquidLevelSenAcSt_523687 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+VAL_ 2566908871 GasCylinderPresSenAcSt_523686 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+VAL_ 2566908871 BufTankPresSenAcSt_523685 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+VAL_ 2566908870 LiquidLevelSelfTSt_523700 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908870 GasCylinderPresSelfTSt_523699 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908870 BufTankPresSelfTeSt_523698 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908870 LiquidLevelMeasSt_523691 3 "液位信号不可信（故障）" 2 "液位测量值上超量程" 1 "液位测量值下超量程" 0 "液位正常测量值" ;
+VAL_ 2566908870 GasCylinderPresMeasSt_523690 3 "气瓶压力信号不可信（故障）" 2 "气瓶压力测量值上超量程" 1 "气瓶压力测量值下超量程" 0 "气瓶压力正常测量值" ;
+VAL_ 2566908870 BufTankPresMeasSt_523689 3 "缓冲罐压力信号不可信（故障）" 2 "缓冲罐压力测量值上超量程" 1 "缓冲罐压力测量值下超量程" 0 "缓冲罐压力正常测量值" ;
+VAL_ 2566908870 LiquidLevelSenAcSt_523687 3 "未定义" 2 "未定义" 1 "液位传感器未接入" 0 "液位传感器接入" ;
+VAL_ 2566908870 GasCylinderPresSenAcSt_523686 3 "未定义" 2 "未定义" 1 "气瓶压力传感器未接入" 0 "气瓶压力传感器接入" ;
+VAL_ 2566908870 BufTankPresSenAcSt_523685 3 "未定义" 2 "未定义" 1 "缓冲罐压力传感器未接入" 0 "缓冲罐压力传感器接入" ;
+

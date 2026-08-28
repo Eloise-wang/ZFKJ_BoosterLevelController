@@ -1,0 +1,184 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: TSMaster GCU1
+VAL_TABLE_ BlinkFalutLight_3038 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_TABLE_ BlinkStopLight_3039 3 "保留" 2 "保留" 1 "快闪烁 2Hz或更快 50%占空比" 0 "慢闪烁 1Hz 50%占空比" ;
+VAL_TABLE_ BlinkWarnLight_3040 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_TABLE_ BlinkLight_3041 3 "保留" 2 "保留" 1 "快闪烁，2Hz或更快，50%占空比" 0 "慢闪烁，1Hz，50%占空比" ;
+VAL_TABLE_ FaultLight_1213 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_TABLE_ StopLight_623 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_TABLE_ WarnLight_624 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_TABLE_ ProtectLightSt_987 3 "保留" 2 "保留" 1 "灯亮" 0 "灯灭" ;
+VAL_TABLE_ Self_test_state 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_TABLE_ Measured_value_state 3 "信号不可信（故障）" 2 "测量值上超量程" 1 "测量值下超量程" 0 "正常测量值" ;
+VAL_TABLE_ Sensor_access_status 3 "未定义" 2 "未定义" 1 "传感器未接入" 0 "传感器接入" ;
+
+
+BO_ 2566893439 BLDC_Status: 8 GCU1
+ SG_ BLDC_Worktime : 39|24@1+ (32,0) [0|536870880] "s" Vector__XXX
+ SG_ BLDC_Voltage : 30|9@1+ (0.1,0) [0|51.1] "V" Vector__XXX
+ SG_ BLDC_Temperature : 0|12@1+ (0.1,-200) [-200|209.5] "℃" Vector__XXX
+ SG_ BLDC_PumpStatus : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BLDC_Pressure : 12|9@1+ (0.01,0) [0|5.11] "MPa" Vector__XXX
+ SG_ BLDC_Current : 21|9@1+ (0.1,0) [0|51.1] "A" Vector__XXX
+
+BO_ 2566847686 Totalliquidlevel_Percentage: 8 GCU1
+ SG_ current_total_volume : 32|12@1+ (1,0) [0|4095] "kg" Vector__XXX
+ SG_ current_signal_volume : 20|12@1+ (1,0) [0|4095] "kg" Vector__XXX
+ SG_ gas_cylinder_number : 16|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ number_of_gas_cylinder : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ TotalLiquid_Reserved : 44|20@1+ (1,0) [0|1048575] "" Vector__XXX
+ SG_ TotalLiquidLevelNormalizedvalue : 8|8@1+ (0.4,0) [0|250] "" Vector__XXX
+ SG_ Totaliquidlevel_Reserved : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 2566908870 GCU1_Message: 8 GCU1
+ SG_ Reserve1 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresMeasSt_523690 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresMeasSt_523689 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ResidualFluidVolume_523697 : 52|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderEffectVolume_523696 : 40|12@1+ (1,0) [0|4095] "L" Vector__XXX
+ SG_ GasCylinderPresNorValue_523695 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Reserve3 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSelfTSt_523700 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSelfTSt_523699 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSelfTeSt_523698 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Reserve2 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelMeasSt_523691 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LiquidLevelSenAcSt_523687 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ GasCylinderPresSenAcSt_523686 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BufTankPresSenAcSt_523685 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+
+
+
+EV_ EnvKlemme30: 0 [0|1] "" 1 1 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+EV_ EnvKlemme15: 0 [0|1] "" 0 2 DUMMY_NODE_VECTOR0 Vector__XXX;
+
+CM_ BU_ GCU1 "气瓶单元1 Gas Cylinder Unit";
+CM_ BO_ 2566893439 "BLDC电机信息";
+CM_ SG_ 2566893439 BLDC_Worktime "电机工作总时长";
+CM_ SG_ 2566893439 BLDC_Voltage "电机电压";
+CM_ SG_ 2566893439 BLDC_Temperature "电机温度显示";
+CM_ SG_ 2566893439 BLDC_PumpStatus "电机工作状态，开始或者关闭";
+CM_ SG_ 2566893439 BLDC_Pressure "电机压力";
+CM_ SG_ 2566893439 BLDC_Current "电机电流";
+CM_ SG_ 2566847686 current_total_volume "总的剩余液量";
+CM_ SG_ 2566847686 current_signal_volume "当前气瓶号对应的单个气瓶的剩余液量";
+CM_ SG_ 2566847686 gas_cylinder_number "气瓶号";
+CM_ SG_ 2566847686 number_of_gas_cylinder "气瓶数量描述";
+CM_ SG_ 2566847686 TotalLiquid_Reserved "保留 置0xFFFFF";
+CM_ SG_ 2566847686 TotalLiquidLevelNormalizedvalue "SPN 523710
+总液位百分比归一化值";
+CM_ SG_ 2566847686 Totaliquidlevel_Reserved "置0xF";
+CM_ SG_ 2566908870 Reserve1 "Byte1的保留位";
+CM_ SG_ 2566908870 GasCylinderPresMeasSt_523690 "GasCylinderPressureMeasurementStatus气瓶压力测量值状态
+SPN:523690";
+CM_ SG_ 2566908870 BufTankPresMeasSt_523689 "Buffer tank pressure measurement status缓冲罐压力测量值状态
+SPN：523689";
+CM_ SG_ 2566908870 ResidualFluidVolume_523697 "Residual fluid volume剩余液量/测量值为气瓶内液体体积值
+SPN：523697";
+CM_ SG_ 2566908870 GasCylinderEffectVolume_523696 "GasCylinderEffectiveVolume气瓶有效容积
+SPN：523696";
+CM_ SG_ 2566908870 GasCylinderPresNorValue_523695 "Gas Cylinder Pressure Normalized Value 气瓶压力归一化值
+SPN：523695";
+CM_ SG_ 2566908870 Reserve3 "Byte3的保留位";
+CM_ SG_ 2566908870 LiquidLevelSelfTSt_523700 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523700";
+CM_ SG_ 2566908870 GasCylinderPresSelfTSt_523699 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN:523699";
+CM_ SG_ 2566908870 BufTankPresSelfTeSt_523698 "Buffer tank pressure self-test status缓冲罐压力自检状态
+SPN :523698";
+CM_ SG_ 2566908870 Reserve2 "Byte2的保留位";
+CM_ SG_ 2566908870 LiquidLevelMeasSt_523691 "LiquidLevelMeasurementStatus液位测量值状态
+PGN：523691";
+CM_ SG_ 2566908870 LiquidLevelSenAcSt_523687 "liquid level sensor Access state液位传感器接入状态
+SPN：523687";
+CM_ SG_ 2566908870 GasCylinderPresSenAcSt_523686 "Gas cylinder pressure sensor access status气瓶压力传感器接入状态
+SPN:523686";
+CM_ SG_ 2566908870 BufTankPresSenAcSt_523685 "BufferTankPressureSensorAccessStatus 缓冲罐压力传感器接入状态
+SPN：523685";
+BA_DEF_ BU_  "NodeLayerModules" STRING ;
+BA_DEF_ BO_  "GenMsgStartDelayTime" INT 0 65535;
+BA_DEF_ SG_  "NWM-WakeupAllowed" ENUM  "No","Yes";
+BA_DEF_ BO_  "NmMessage" ENUM  "no","yes";
+BA_DEF_ BO_  "GenMsgILSupport" ENUM  "No","Yes";
+BA_DEF_ BU_  "NmNode" ENUM  "no","yes";
+BA_DEF_ BU_  "NmStationAddress" INT 0 63;
+BA_DEF_  "NmBaseAddress" HEX 1024 1087;
+BA_DEF_ BO_  "GenMsgCycleTimeFast" INT 0 50000;
+BA_DEF_  "BusType" STRING ;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 50000;
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 1000;
+BA_DEF_ BO_  "GenMsgNrOfRepetition" INT 0 999999;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "Cyclic","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","IfActive","NoMsgSendType","NotUsed","vector_leerstring";
+BA_DEF_ SG_  "GenSigInactiveValue" INT 0 100000;
+BA_DEF_ SG_  "GenSigSendType" ENUM  "Cyclic","OnWrite","OnWriteWithRepetition","OnChange","OnChangeWithRepetition","IfActive","IfActiveWithRepetition","NoSigSendType","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed";
+BA_DEF_ SG_  "GenSigStartValue" FLOAT 0 100000000000;
+BA_DEF_DEF_  "NodeLayerModules" "CANoeILNLVector.dll";
+BA_DEF_DEF_  "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_  "NWM-WakeupAllowed" "";
+BA_DEF_DEF_  "NmMessage" "no";
+BA_DEF_DEF_  "GenMsgILSupport" "Yes";
+BA_DEF_DEF_  "NmNode" "no";
+BA_DEF_DEF_  "NmStationAddress" 0;
+BA_DEF_DEF_  "NmBaseAddress" 1024;
+BA_DEF_DEF_  "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_  "BusType" "";
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "GenMsgNrOfRepetition" 0;
+BA_DEF_DEF_  "GenMsgSendType" "NoMsgSendType";
+BA_DEF_DEF_  "GenSigInactiveValue" 0;
+BA_DEF_DEF_  "GenSigSendType" "Cyclic";
+BA_DEF_DEF_  "GenSigStartValue" 0;
+BA_ "NmStationAddress" BU_ TSMaster 0;
+BA_ "NmStationAddress" BU_ GCU1 0;
+BA_ "GenMsgCycleTime" BO_ 2566893439 1000;
+BA_ "GenMsgCycleTime" BO_ 2566847686 1000;
+BA_ "GenMsgCycleTime" BO_ 2566908870 1000;
+BA_ "GenSigStartValue" SG_ 2566893439 BLDC_Temperature 2000;
+BA_ "GenSigStartValue" SG_ 2566847686 TotalLiquid_Reserved 0;
+BA_ "GenSigStartValue" SG_ 2566847686 Totaliquidlevel_Reserved 15;
+VAL_ 2566908870 GasCylinderPresMeasSt_523690 3 "气瓶压力信号不可信（故障）" 2 "气瓶压力测量值上超量程" 1 "气瓶压力测量值下超量程" 0 "气瓶压力正常测量值" ;
+VAL_ 2566908870 BufTankPresMeasSt_523689 3 "缓冲罐压力信号不可信（故障）" 2 "缓冲罐压力测量值上超量程" 1 "缓冲罐压力测量值下超量程" 0 "缓冲罐压力正常测量值" ;
+VAL_ 2566908870 LiquidLevelSelfTSt_523700 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908870 GasCylinderPresSelfTSt_523699 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908870 BufTankPresSelfTeSt_523698 3 "未定义" 2 "未定义" 1 "自检未通过" 0 "自检通过" ;
+VAL_ 2566908870 LiquidLevelMeasSt_523691 3 "液位信号不可信（故障）" 2 "液位测量值上超量程" 1 "液位测量值下超量程" 0 "液位正常测量值" ;
+VAL_ 2566908870 LiquidLevelSenAcSt_523687 3 "未定义" 2 "未定义" 1 "液位传感器未接入" 0 "液位传感器接入" ;
+VAL_ 2566908870 GasCylinderPresSenAcSt_523686 3 "未定义" 2 "未定义" 1 "气瓶压力传感器未接入" 0 "气瓶压力传感器接入" ;
+VAL_ 2566908870 BufTankPresSenAcSt_523685 3 "未定义" 2 "未定义" 1 "缓冲罐压力传感器未接入" 0 "缓冲罐压力传感器接入" ;
+
