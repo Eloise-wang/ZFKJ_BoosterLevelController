@@ -131,7 +131,7 @@ PWM lower channel    |--|    |--|
 
 #define VBUS_ATTENUATE_FACTOR        (float)(24.0)  /*!< Voltage attenuation ratio by Vbus voltage sensing */
 
-#define MAX_BUS_VOLTAGE              32             /*!< Maximum operating voltage of the controller.Unit:V */
+#define MAX_BUS_VOLTAGE              33             /*!< Maximum operating voltage of the controller.Unit:V */
 #define NORMAL_BUS_VOLTAGE           24             /*!< Normal operating voltage of the controller.Unit:V */
 #define MIN_BUS_VOLTAGE              18              /*!< Minimum operating voltage of the controller.Unit:V */
 
